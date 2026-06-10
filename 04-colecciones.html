@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colecciones · Curso Python</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700;9..144,900&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<button class="burger" onclick="toggleSidebar()" aria-label="Menú">☰</button>
+
+<div class="layout">
+  <aside class="sidebar">
+    <a href="index.html" class="sidebar-brand">
+      <span class="sidebar-mark">π</span>
+      <span class="sidebar-brand-text">
+        <span class="sidebar-brand-title">Python</span>
+        <span class="sidebar-brand-sub">CURSO · 11°</span>
+      </span>
+    </a>
+
+    <div class="sidebar-section">Inicio</div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html"><span class="nav-num">00</span>Presentación</a></li>
+    </ul>
+
+    <div class="sidebar-section">Unidades</div>
+    <ul class="sidebar-nav">
+      <li><a href="01-fundamentos.html"><span class="nav-num">01</span>Fundamentos</a></li>
+      <li><a href="02-operadores-condicionales.html"><span class="nav-num">02</span>Lógica y decisiones</a></li>
+      <li><a href="03-ciclos.html"><span class="nav-num">03</span>Ciclos</a></li>
+      <li><a href="04-colecciones.html"><span class="nav-num">04</span>Colecciones</a></li>
+      <li><a href="05-funciones.html"><span class="nav-num">05</span>Funciones</a></li>
+      <li><a href="06-archivos-errores.html"><span class="nav-num">06</span>Archivos y errores</a></li>
+    </ul>
+
+    <div class="sidebar-section">Práctica</div>
+    <ul class="sidebar-nav">
+      <li><a href="07-ejercicios.html"><span class="nav-num">07</span>Ejercicios</a></li>
+      <li><a href="08-proyecto.html"><span class="nav-num">08</span>Proyecto final</a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      v.2.0 · 2026<br>
+      Hecho con 🐍 para 11°
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="page-header">
+      <div class="breadcrumb">
+        <a href="index.html">Curso</a>
+        <span class="breadcrumb-sep">/</span>
+        <span>Unidad 04</span>
+      </div>
+      <h1 class="page-title">Colecciones:<br>guardar <em>muchos datos.</em></h1>
+      <p class="page-subtitle">Listas, tuplas, diccionarios y conjuntos. Las cuatro formas de almacenar varios valores en una sola variable, cada una con su personalidad y para qué sirve mejor.</p>
+      <div class="page-meta">
+        <div class="page-meta-item"><strong>4</strong> lecciones</div>
+        <div class="page-meta-item"><strong>12</strong> ejemplos prácticos</div>
+        <div class="page-meta-item"><strong>~55 min</strong> de lectura</div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- LECCIÓN 4.1 -->
+      <article class="lesson" id="listas">
+        <header class="lesson-header">
+          <span class="lesson-num">LECCIÓN 4.1</span>
+          <h2 class="lesson-title">Listas</h2>
+        </header>
+        <div class="lesson-body">
+          <div class="prose">
+            <h3>¿Qué es una lista?</h3>
+            <p>Una <strong>lista</strong> es como un casillero numerado donde guardas varios valores. Se escribe entre corchetes <code>[ ]</code>, separando los elementos con comas.</p>
+          </div>
+
+          <div class="diagram-wrap">
+            <svg viewBox="0 0 600 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diag-list-title">
+              <title id="diag-list-title">Lista visualizada como casillero numerado</title>
+              <g font-family="JetBrains Mono, monospace">
+                <!-- Etiqueta -->
+                <text x="20" y="30" font-size="13" fill="#6B6359">notas =</text>
+
+                <!-- Casillas -->
+                <g transform="translate(110,15)">
+                  <!-- 0 -->
+                  <rect x="0" y="0" width="80" height="60" fill="#FBF8F2" stroke="#1A1A1A" stroke-width="2"/>
+                  <text x="40" y="22" text-anchor="middle" font-size="10" fill="#6B6359">índice 0</text>
+                  <text x="40" y="45" text-anchor="middle" font-size="18" fill="#D2451E" font-weight="600">4.5</text>
+                  <!-- 1 -->
+                  <rect x="80" y="0" width="80" height="60" fill="#FBF8F2" stroke="#1A1A1A" stroke-width="2"/>
+                  <text x="120" y="22" text-anchor="middle" font-size="10" fill="#6B6359">índice 1</text>
+                  <text x="120" y="45" text-anchor="middle" font-size="18" fill="#D2451E" font-weight="600">3.8</text>
+                  <!-- 2 -->
+                  <rect x="160" y="0" width="80" height="60" fill="#FBF8F2" stroke="#1A1A1A" stroke-width="2"/>
+                  <text x="200" y="22" text-anchor="middle" font-size="10" fill="#6B6359">índice 2</text>
+                  <text x="200" y="45" text-anchor="middle" font-size="18" fill="#D2451E" font-weight="600">4.2</text>
+                  <!-- 3 -->
+                  <rect x="240" y="0" width="80" height="60" fill="#FBF8F2" stroke="#1A1A1A" stroke-width="2"/>
+                  <text x="280" y="22" text-anchor="middle" font-size="10" fill="#6B6359">índice 3</text>
+                  <text x="280" y="45" text-anchor="middle" font-size="18" fill="#D2451E" font-weight="600">3.5</text>
+                  <!-- 4 -->
+                  <rect x="320" y="0" width="80" height="60" fill="#FBF8F2" stroke="#1A1A1A" stroke-width="2"/>
+                  <text x="360" y="22" text-anchor="middle" font-size="10" fill="#6B6359">índice 4</text>
+                  <text x="360" y="45" text-anchor="middle" font-size="18" fill="#D2451E" font-weight="600">4.0</text>
+                </g>
+
+                <!-- Índices negativos abajo -->
+                <g transform="translate(110,85)" font-size="10" fill="#8B4789">
+                  <text x="40" y="0" text-anchor="middle">-5</text>
+                  <text x="120" y="0" text-anchor="middle">-4</text>
+                  <text x="200" y="0" text-anchor="middle">-3</text>
+                  <text x="280" y="0" text-anchor="middle">-2</text>
+                  <text x="360" y="0" text-anchor="middle">-1</text>
+                </g>
+                <text x="200" y="120" font-size="10" fill="#8B4789" text-anchor="middle">índices negativos (cuentan desde el final)</text>
+
+                <!-- len -->
+                <text x="20" y="145" font-size="12" fill="#2D5A3D">len(notas) → 5</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">Una lista es una secuencia ordenada, cada elemento tiene un índice</div>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">listas_basico.py</span>
+            </div>
+<pre><span class="comment"># Crear listas</span>
+notas = [<span class="num">4.5</span>, <span class="num">3.8</span>, <span class="num">4.2</span>, <span class="num">3.5</span>, <span class="num">4.0</span>]
+nombres = [<span class="str">"Ana"</span>, <span class="str">"Carlos"</span>, <span class="str">"Diana"</span>]
+mixta = [<span class="num">1</span>, <span class="str">"hola"</span>, <span class="num">3.14</span>, <span class="kw">True</span>]    <span class="comment"># puede tener tipos mezclados</span>
+vacia = []
+
+<span class="comment"># Acceder por índice</span>
+<span class="builtin">print</span>(notas[<span class="num">0</span>])     <span class="comment"># → 4.5 (primero)</span>
+<span class="builtin">print</span>(notas[<span class="num">2</span>])     <span class="comment"># → 4.2 (tercero)</span>
+<span class="builtin">print</span>(notas[-<span class="num">1</span>])    <span class="comment"># → 4.0 (último, índice negativo)</span>
+
+<span class="comment"># Cantidad de elementos</span>
+<span class="builtin">print</span>(<span class="builtin">len</span>(notas))  <span class="comment"># → 5</span></pre>
+          </div>
+
+          <div class="prose">
+            <h3>Modificar una lista</h3>
+            <p>Las listas son <strong>mutables</strong>: una vez creadas, puedes cambiar sus elementos, agregar nuevos o eliminar algunos.</p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Operación</th><th>Sintaxis</th><th>¿Qué hace?</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Agregar al final</td><td><code>lista.append(x)</code></td><td>Añade <code>x</code> como último elemento</td></tr>
+                <tr><td>Insertar en posición</td><td><code>lista.insert(i, x)</code></td><td>Inserta <code>x</code> en el índice <code>i</code></td></tr>
+                <tr><td>Quitar por valor</td><td><code>lista.remove(x)</code></td><td>Elimina la primera aparición de <code>x</code></td></tr>
+                <tr><td>Quitar por índice</td><td><code>lista.pop(i)</code></td><td>Quita y devuelve el elemento en <code>i</code></td></tr>
+                <tr><td>Cambiar elemento</td><td><code>lista[i] = x</code></td><td>Reemplaza el elemento en <code>i</code> por <code>x</code></td></tr>
+                <tr><td>Ordenar</td><td><code>lista.sort()</code></td><td>Ordena de menor a mayor</td></tr>
+                <tr><td>Invertir</td><td><code>lista.reverse()</code></td><td>Voltea el orden</td></tr>
+                <tr><td>Vaciar</td><td><code>lista.clear()</code></td><td>Quita todos los elementos</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">modificar.py</span>
+            </div>
+<pre>notas = [<span class="num">4.5</span>, <span class="num">3.8</span>, <span class="num">4.2</span>]
+
+notas.<span class="fn">append</span>(<span class="num">4.7</span>)         <span class="comment"># [4.5, 3.8, 4.2, 4.7]</span>
+notas.<span class="fn">insert</span>(<span class="num">0</span>, <span class="num">5.0</span>)       <span class="comment"># [5.0, 4.5, 3.8, 4.2, 4.7]</span>
+notas.<span class="fn">remove</span>(<span class="num">3.8</span>)         <span class="comment"># [5.0, 4.5, 4.2, 4.7]</span>
+notas[<span class="num">0</span>] = <span class="num">4.9</span>             <span class="comment"># [4.9, 4.5, 4.2, 4.7]</span>
+notas.<span class="fn">sort</span>()                <span class="comment"># [4.2, 4.5, 4.7, 4.9]</span>
+<span class="builtin">print</span>(notas)</pre>
+          </div>
+
+          <div class="prose">
+            <h3>Funciones útiles con listas de números</h3>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">estadisticas.py</span>
+            </div>
+<pre>notas = [<span class="num">4.5</span>, <span class="num">3.8</span>, <span class="num">4.2</span>, <span class="num">3.5</span>, <span class="num">4.0</span>]
+
+<span class="builtin">print</span>(<span class="builtin">sum</span>(notas))         <span class="comment"># → 20.0 (suma total)</span>
+<span class="builtin">print</span>(<span class="builtin">max</span>(notas))         <span class="comment"># → 4.5 (mayor)</span>
+<span class="builtin">print</span>(<span class="builtin">min</span>(notas))         <span class="comment"># → 3.5 (menor)</span>
+<span class="builtin">print</span>(<span class="builtin">sum</span>(notas) / <span class="builtin">len</span>(notas))  <span class="comment"># → 4.0 (promedio)</span></pre>
+          </div>
+
+          <div class="prose">
+            <h3>Recorrer una lista</h3>
+            <p>Hay dos formas comunes de recorrer una lista con <code>for</code>:</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">recorrer.py</span>
+            </div>
+<pre>estudiantes = [<span class="str">"Ana"</span>, <span class="str">"Carlos"</span>, <span class="str">"Diana"</span>]
+
+<span class="comment"># Forma 1: por elemento</span>
+<span class="kw">for</span> estudiante <span class="kw">in</span> estudiantes:
+    <span class="builtin">print</span>(<span class="str">f"Hola, {estudiante}"</span>)
+
+<span class="comment"># Forma 2: por índice y elemento (con enumerate)</span>
+<span class="kw">for</span> i, estudiante <span class="kw">in</span> <span class="builtin">enumerate</span>(estudiantes, start=<span class="num">1</span>):
+    <span class="builtin">print</span>(<span class="str">f"{i}. {estudiante}"</span>)
+
+<span class="comment"># Salida:</span>
+<span class="comment"># 1. Ana</span>
+<span class="comment"># 2. Carlos</span>
+<span class="comment"># 3. Diana</span></pre>
+          </div>
+
+          <div class="callout tip">
+            <div class="callout-label">Slicing: rebanar listas</div>
+            <p>Puedes obtener una <strong>parte</strong> de una lista con la notación <code>lista[inicio:fin]</code>:</p>
+            <p style="font-family: 'JetBrains Mono', monospace; font-size: 13px; margin-top: 6px;">notas[1:4]   → del índice 1 al 3<br>notas[:3]    → del inicio hasta el 2<br>notas[2:]    → del 2 hasta el final<br>notas[::-1]  → toda la lista invertida</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- LECCIÓN 4.2 -->
+      <article class="lesson" id="tuplas">
+        <header class="lesson-header">
+          <span class="lesson-num">LECCIÓN 4.2</span>
+          <h2 class="lesson-title">Tuplas: listas inmutables</h2>
+        </header>
+        <div class="lesson-body">
+          <div class="prose">
+            <h3>Como una lista, pero "congelada"</h3>
+            <p>Una <strong>tupla</strong> es muy parecida a una lista, con una diferencia importante: <strong>no se puede modificar</strong> una vez creada. Se escribe con paréntesis <code>( )</code> en lugar de corchetes.</p>
+            <p>¿Para qué sirve algo que no se puede cambiar? Para datos que no <em>deben</em> cambiar: coordenadas, fechas, configuraciones, valores constantes.</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">tuplas.py</span>
+            </div>
+<pre><span class="comment"># Crear una tupla</span>
+coordenada = (<span class="num">10</span>, <span class="num">20</span>)
+colores_rgb = (<span class="num">255</span>, <span class="num">0</span>, <span class="num">128</span>)
+fecha = (<span class="num">2026</span>, <span class="num">5</span>, <span class="num">25</span>)
+
+<span class="comment"># Acceder a sus valores como en listas</span>
+<span class="builtin">print</span>(coordenada[<span class="num">0</span>])  <span class="comment"># → 10</span>
+<span class="builtin">print</span>(coordenada[<span class="num">1</span>])  <span class="comment"># → 20</span>
+
+<span class="comment"># Esto FALLA: las tuplas son inmutables</span>
+<span class="comment"># coordenada[0] = 5   # ❌ Error</span>
+
+<span class="comment"># Desempaquetado (asignación múltiple)</span>
+x, y = coordenada
+<span class="builtin">print</span>(<span class="str">f"x={x}, y={y}"</span>)   <span class="comment"># → x=10, y=20</span></pre>
+          </div>
+
+          <div class="callout note">
+            <div class="callout-label">¿Cuándo usar lista vs tupla?</div>
+            <p><strong>Lista</strong> → para datos que pueden cambiar (notas de un curso que crece, lista de compras).<br>
+            <strong>Tupla</strong> → para datos que NO deben cambiar (coordenadas, fechas, datos de configuración).</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- LECCIÓN 4.3 -->
+      <article class="lesson" id="diccionarios">
+        <header class="lesson-header">
+          <span class="lesson-num">LECCIÓN 4.3</span>
+          <h2 class="lesson-title">Diccionarios</h2>
+        </header>
+        <div class="lesson-body">
+          <div class="prose">
+            <h3>Guardar pares clave-valor</h3>
+            <p>Un <strong>diccionario</strong> guarda parejas de <strong>clave : valor</strong>. Es como un diccionario de español-inglés: buscas una palabra (clave) y obtienes su traducción (valor).</p>
+            <p>Se escribe con llaves <code>{ }</code>, y a diferencia de las listas, no accedes por índice numérico sino por la clave.</p>
+          </div>
+
+          <div class="diagram-wrap">
+            <svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diag-dict-title">
+              <title id="diag-dict-title">Diccionario visualizado como pares clave:valor</title>
+              <g font-family="JetBrains Mono, monospace">
+                <text x="20" y="30" font-size="13" fill="#6B6359">estudiante =</text>
+
+                <!-- Caja contenedora -->
+                <rect x="160" y="15" width="380" height="170" rx="10" fill="#FBF8F2" stroke="#1A1A1A" stroke-width="2"/>
+
+                <!-- Pares -->
+                <g transform="translate(180,40)" font-size="13">
+                  <text fill="#2E4F8C">"nombre"</text>
+                  <text x="110" fill="#6B6359">→</text>
+                  <text x="140" fill="#D2451E">"Laura Gómez"</text>
+                </g>
+
+                <g transform="translate(180,75)" font-size="13">
+                  <text fill="#2E4F8C">"edad"</text>
+                  <text x="110" fill="#6B6359">→</text>
+                  <text x="140" fill="#8B4789">17</text>
+                </g>
+
+                <g transform="translate(180,110)" font-size="13">
+                  <text fill="#2E4F8C">"promedio"</text>
+                  <text x="110" fill="#6B6359">→</text>
+                  <text x="140" fill="#8B4789">4.3</text>
+                </g>
+
+                <g transform="translate(180,145)" font-size="13">
+                  <text fill="#2E4F8C">"grado"</text>
+                  <text x="110" fill="#6B6359">→</text>
+                  <text x="140" fill="#D2451E">"11A"</text>
+                </g>
+
+                <!-- Labels laterales -->
+                <text x="180" y="180" font-size="10" fill="#2E4F8C">claves (str)</text>
+                <text x="320" y="180" font-size="10" fill="#D2451E">valores (varios tipos)</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">Cada clave apunta a su valor — son únicas dentro del diccionario</div>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">diccionarios.py</span>
+            </div>
+<pre><span class="comment"># Crear un diccionario</span>
+estudiante = {
+    <span class="str">"nombre"</span>: <span class="str">"Laura"</span>,
+    <span class="str">"edad"</span>: <span class="num">17</span>,
+    <span class="str">"promedio"</span>: <span class="num">4.3</span>,
+    <span class="str">"grado"</span>: <span class="str">"11A"</span>
+}
+
+<span class="comment"># Acceder por clave</span>
+<span class="builtin">print</span>(estudiante[<span class="str">"nombre"</span>])    <span class="comment"># → Laura</span>
+<span class="builtin">print</span>(estudiante[<span class="str">"promedio"</span>])  <span class="comment"># → 4.3</span>
+
+<span class="comment"># Modificar valor</span>
+estudiante[<span class="str">"promedio"</span>] = <span class="num">4.5</span>
+
+<span class="comment"># Agregar par nuevo</span>
+estudiante[<span class="str">"colegio"</span>] = <span class="str">"San José"</span>
+
+<span class="comment"># Eliminar par</span>
+<span class="kw">del</span> estudiante[<span class="str">"grado"</span>]
+
+<span class="comment"># Verificar si existe una clave</span>
+<span class="builtin">print</span>(<span class="str">"edad"</span> <span class="kw">in</span> estudiante)  <span class="comment"># → True</span></pre>
+          </div>
+
+          <div class="callout tip">
+            <div class="callout-label">.get() para no fallar</div>
+            <p>Si intentas acceder a una clave que no existe con <code>dic["clave"]</code>, Python lanza un error. Para evitarlo, usa <code>.get()</code>, que devuelve <code>None</code> (o el valor por defecto que le pongas) si no encuentra la clave:</p>
+            <p style="font-family: 'JetBrains Mono', monospace; font-size: 13px; margin-top: 6px;">estudiante.get("apellido")           → None<br>estudiante.get("apellido", "N/A")    → "N/A"</p>
+          </div>
+
+          <div class="prose">
+            <h3>Recorrer un diccionario</h3>
+            <p>Hay tres formas, según lo que necesites:</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">recorrer_dic.py</span>
+            </div>
+<pre>estudiante = {<span class="str">"nombre"</span>: <span class="str">"Laura"</span>, <span class="str">"edad"</span>: <span class="num">17</span>, <span class="str">"promedio"</span>: <span class="num">4.3</span>}
+
+<span class="comment"># Solo las claves</span>
+<span class="kw">for</span> clave <span class="kw">in</span> estudiante.<span class="fn">keys</span>():
+    <span class="builtin">print</span>(clave)         <span class="comment"># nombre, edad, promedio</span>
+
+<span class="comment"># Solo los valores</span>
+<span class="kw">for</span> valor <span class="kw">in</span> estudiante.<span class="fn">values</span>():
+    <span class="builtin">print</span>(valor)         <span class="comment"># Laura, 17, 4.3</span>
+
+<span class="comment"># Claves y valores juntos</span>
+<span class="kw">for</span> clave, valor <span class="kw">in</span> estudiante.<span class="fn">items</span>():
+    <span class="builtin">print</span>(<span class="str">f"{clave}: {valor}"</span>)</pre>
+          </div>
+
+          <div class="prose">
+            <h3>Combinando listas y diccionarios</h3>
+            <p>El poder real aparece cuando los combinas. Por ejemplo, una <strong>lista de diccionarios</strong> sirve para representar varios estudiantes:</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">curso.py</span>
+            </div>
+<pre>curso = [
+    {<span class="str">"nombre"</span>: <span class="str">"Ana"</span>, <span class="str">"promedio"</span>: <span class="num">4.5</span>},
+    {<span class="str">"nombre"</span>: <span class="str">"Carlos"</span>, <span class="str">"promedio"</span>: <span class="num">3.8</span>},
+    {<span class="str">"nombre"</span>: <span class="str">"Diana"</span>, <span class="str">"promedio"</span>: <span class="num">4.2</span>},
+]
+
+<span class="comment"># Mostrar a cada estudiante</span>
+<span class="kw">for</span> est <span class="kw">in</span> curso:
+    <span class="builtin">print</span>(<span class="str">f"{est['nombre']}: {est['promedio']}"</span>)
+
+<span class="comment"># Calcular promedio general</span>
+total = <span class="builtin">sum</span>(est[<span class="str">"promedio"</span>] <span class="kw">for</span> est <span class="kw">in</span> curso)
+<span class="builtin">print</span>(<span class="str">f"Promedio general: {total / len(curso):.2f}"</span>)</pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- LECCIÓN 4.4 -->
+      <article class="lesson" id="sets">
+        <header class="lesson-header">
+          <span class="lesson-num">LECCIÓN 4.4</span>
+          <h2 class="lesson-title">Conjuntos (sets): elementos únicos</h2>
+        </header>
+        <div class="lesson-body">
+          <div class="prose">
+            <h3>Una colección sin repetidos</h3>
+            <p>Un <strong>conjunto</strong> (set en inglés) es como una lista, pero con dos diferencias clave:</p>
+            <ul>
+              <li><strong>No permite duplicados</strong>: si agregas el mismo elemento dos veces, queda uno solo.</li>
+              <li><strong>No tiene orden</strong>: no puedes acceder por índice.</li>
+            </ul>
+            <p>Es perfecto cuando solo te importa <em>"qué elementos están"</em> y no <em>"en qué posición"</em>.</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">conjuntos.py</span>
+            </div>
+<pre><span class="comment"># Crear un conjunto</span>
+materias = {<span class="str">"Matemáticas"</span>, <span class="str">"Español"</span>, <span class="str">"Inglés"</span>, <span class="str">"Español"</span>}
+<span class="builtin">print</span>(materias)
+<span class="comment"># {"Matemáticas", "Español", "Inglés"}  ← sin duplicados</span>
+
+<span class="comment"># Operaciones</span>
+materias.<span class="fn">add</span>(<span class="str">"Ciencias"</span>)        <span class="comment"># agregar</span>
+materias.<span class="fn">remove</span>(<span class="str">"Inglés"</span>)        <span class="comment"># quitar</span>
+<span class="builtin">print</span>(<span class="builtin">len</span>(materias))           <span class="comment"># cantidad</span>
+<span class="builtin">print</span>(<span class="str">"Matemáticas"</span> <span class="kw">in</span> materias) <span class="comment"># True/False</span>
+
+<span class="comment"># Operaciones matemáticas entre conjuntos</span>
+a = {<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>}
+b = {<span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>, <span class="num">6</span>}
+
+<span class="builtin">print</span>(a | b)   <span class="comment"># Unión:       {1,2,3,4,5,6}</span>
+<span class="builtin">print</span>(a & b)   <span class="comment"># Intersección: {3,4}</span>
+<span class="builtin">print</span>(a - b)   <span class="comment"># Diferencia:  {1,2}</span></pre>
+          </div>
+
+          <div class="callout tip">
+            <div class="callout-label">Truco: eliminar duplicados</div>
+            <p>Si tienes una lista con duplicados y solo quieres los valores únicos, conviértela a set y de vuelta a lista:</p>
+            <p style="font-family: 'JetBrains Mono', monospace; font-size: 13px; margin-top: 6px;">numeros = [1, 2, 2, 3, 3, 4]<br>unicos = list(set(numeros))  →  [1, 2, 3, 4]</p>
+          </div>
+
+          <div class="prose">
+            <h3>Comparativa: cuándo usar cada colección</h3>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Tipo</th><th>Notación</th><th>Orden</th><th>Duplicados</th><th>Cambia</th><th>Mejor para</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Lista</strong></td><td><code>[ ]</code></td><td>✓</td><td>✓</td><td>✓</td><td>Secuencias que cambian</td></tr>
+                <tr><td><strong>Tupla</strong></td><td><code>( )</code></td><td>✓</td><td>✓</td><td>✗</td><td>Datos fijos (coordenadas)</td></tr>
+                <tr><td><strong>Diccionario</strong></td><td><code>{ : }</code></td><td>✓</td><td>solo valores</td><td>✓</td><td>Pares clave-valor</td></tr>
+                <tr><td><strong>Conjunto</strong></td><td><code>{ }</code></td><td>✗</td><td>✗</td><td>✓</td><td>Valores únicos</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="page-nav">
+      <a href="03-ciclos.html">
+        <span class="page-nav-label">← Anterior</span>
+        <span class="page-nav-title">Ciclos</span>
+      </a>
+      <a href="05-funciones.html" class="page-nav-next">
+        <span class="page-nav-label">Siguiente →</span>
+        <span class="page-nav-title">Funciones</span>
+      </a>
+    </div>
+
+    <div class="footer">
+      <span>Curso Python · Grado 11° · v.2.0</span>
+      <span>🐍 Hecho para estudiantes</span>
+    </div>
+
+  </main>
+</div>
+
+<script src="assets/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto final · Curso Python</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700;9..144,900&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<button class="burger" onclick="toggleSidebar()" aria-label="Menú">☰</button>
+
+<div class="layout">
+  <aside class="sidebar">
+    <a href="index.html" class="sidebar-brand">
+      <span class="sidebar-mark">π</span>
+      <span class="sidebar-brand-text">
+        <span class="sidebar-brand-title">Python</span>
+        <span class="sidebar-brand-sub">CURSO · 11°</span>
+      </span>
+    </a>
+
+    <div class="sidebar-section">Inicio</div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html"><span class="nav-num">00</span>Presentación</a></li>
+    </ul>
+
+    <div class="sidebar-section">Unidades</div>
+    <ul class="sidebar-nav">
+      <li><a href="01-fundamentos.html"><span class="nav-num">01</span>Fundamentos</a></li>
+      <li><a href="02-operadores-condicionales.html"><span class="nav-num">02</span>Lógica y decisiones</a></li>
+      <li><a href="03-ciclos.html"><span class="nav-num">03</span>Ciclos</a></li>
+      <li><a href="04-colecciones.html"><span class="nav-num">04</span>Colecciones</a></li>
+      <li><a href="05-funciones.html"><span class="nav-num">05</span>Funciones</a></li>
+      <li><a href="06-archivos-errores.html"><span class="nav-num">06</span>Archivos y errores</a></li>
+    </ul>
+
+    <div class="sidebar-section">Práctica</div>
+    <ul class="sidebar-nav">
+      <li><a href="07-ejercicios.html"><span class="nav-num">07</span>Ejercicios</a></li>
+      <li><a href="08-proyecto.html"><span class="nav-num">08</span>Proyecto final</a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      v.2.0 · 2026<br>
+      Hecho con 🐍 para 11°
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="page-header">
+      <div class="breadcrumb">
+        <a href="index.html">Curso</a>
+        <span class="breadcrumb-sep">/</span>
+        <span>Unidad 08</span>
+      </div>
+      <h1 class="page-title">Proyecto final:<br>Sistema de <em>notas.</em></h1>
+      <p class="page-subtitle">Un programa real que integra todo lo aprendido: variables, condicionales, ciclos, listas, diccionarios, funciones, archivos y manejo de errores. Vas a construir un Sistema de Gestión de Notas Escolares de principio a fin.</p>
+      <div class="page-meta">
+        <div class="page-meta-item"><strong>5</strong> fases</div>
+        <div class="page-meta-item"><strong>~150</strong> líneas de código</div>
+        <div class="page-meta-item"><strong>~2 hrs</strong> de desarrollo</div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- INTRO -->
+      <article class="lesson">
+        <header class="lesson-header">
+          <span class="lesson-num">VISIÓN GENERAL</span>
+          <h2 class="lesson-title">¿Qué vas a construir?</h2>
+        </header>
+        <div class="lesson-body">
+          <div class="prose">
+            <p>Un programa que un docente o un coordinador podría usar de verdad para administrar las notas de un curso. El sistema permitirá:</p>
+            <ul>
+              <li><strong>Registrar estudiantes</strong> con sus datos básicos.</li>
+              <li><strong>Asignar notas</strong> de hasta tres materias por estudiante.</li>
+              <li><strong>Calcular promedios</strong> individuales y del grupo.</li>
+              <li><strong>Generar reportes</strong> ordenados por desempeño.</li>
+              <li><strong>Guardar todo en un archivo</strong> para que persista entre ejecuciones.</li>
+            </ul>
+          </div>
+
+          <div class="callout note">
+            <div class="callout-label">Estructura de datos elegida</div>
+            <p>Vamos a usar una <strong>lista de diccionarios</strong>. Cada estudiante es un diccionario con clave-valor, y la lista guarda a todos los estudiantes del curso.</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">estructura.py</span>
+            </div>
+<pre>curso = [
+    {
+        <span class="str">"nombre"</span>: <span class="str">"Ana María Pérez"</span>,
+        <span class="str">"edad"</span>: <span class="num">17</span>,
+        <span class="str">"notas"</span>: {<span class="str">"Matemáticas"</span>: <span class="num">4.5</span>, <span class="str">"Español"</span>: <span class="num">4.0</span>, <span class="str">"Ciencias"</span>: <span class="num">4.7</span>}
+    },
+    {
+        <span class="str">"nombre"</span>: <span class="str">"Carlos Rojas"</span>,
+        <span class="str">"edad"</span>: <span class="num">16</span>,
+        <span class="str">"notas"</span>: {<span class="str">"Matemáticas"</span>: <span class="num">3.2</span>, <span class="str">"Español"</span>: <span class="num">3.8</span>, <span class="str">"Ciencias"</span>: <span class="num">3.5</span>}
+    },
+]</pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- FASE 1 -->
+      <article class="lesson">
+        <header class="lesson-header">
+          <span class="lesson-num">FASE 1</span>
+          <h2 class="lesson-title">Configuración y menú principal</h2>
+        </header>
+        <div class="lesson-body">
+          <div class="prose">
+            <p>Empezamos definiendo las constantes del programa, la lista que guardará a los estudiantes y la función que mostrará el menú principal.</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">sistema_notas.py · fase 1</span>
+            </div>
+<pre><span class="comment"># ========================================</span>
+<span class="comment"># SISTEMA DE GESTIÓN DE NOTAS ESCOLARES</span>
+<span class="comment"># ========================================</span>
+
+ARCHIVO = <span class="str">"estudiantes.txt"</span>
+MATERIAS = [<span class="str">"Matemáticas"</span>, <span class="str">"Español"</span>, <span class="str">"Ciencias"</span>]
+
+curso = []
+
+
+<span class="kw">def</span> <span class="fn">mostrar_menu</span>():
+    <span class="builtin">print</span>(<span class="str">"\n"</span> + <span class="str">"="</span> * <span class="num">40</span>)
+    <span class="builtin">print</span>(<span class="str">"  SISTEMA DE NOTAS · GRADO 11°"</span>)
+    <span class="builtin">print</span>(<span class="str">"="</span> * <span class="num">40</span>)
+    <span class="builtin">print</span>(<span class="str">"  1. Registrar estudiante"</span>)
+    <span class="builtin">print</span>(<span class="str">"  2. Ver todos los estudiantes"</span>)
+    <span class="builtin">print</span>(<span class="str">"  3. Buscar estudiante"</span>)
+    <span class="builtin">print</span>(<span class="str">"  4. Calcular promedio del curso"</span>)
+    <span class="builtin">print</span>(<span class="str">"  5. Reporte: mejores y peores"</span>)
+    <span class="builtin">print</span>(<span class="str">"  6. Guardar en archivo"</span>)
+    <span class="builtin">print</span>(<span class="str">"  7. Cargar desde archivo"</span>)
+    <span class="builtin">print</span>(<span class="str">"  0. Salir"</span>)
+    <span class="builtin">print</span>(<span class="str">"="</span> * <span class="num">40</span>)
+    <span class="kw">return</span> <span class="builtin">input</span>(<span class="str">"Elige una opción: "</span>)</pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- FASE 2 -->
+      <article class="lesson">
+        <header class="lesson-header">
+          <span class="lesson-num">FASE 2</span>
+          <h2 class="lesson-title">Registrar y validar estudiantes</h2>
+        </header>
+        <div class="lesson-body">
+          <div class="prose">
+            <p>La función de registro pide los datos del estudiante y sus tres notas. Cada nota se valida para que esté entre 0 y 5, repitiendo el pedido hasta que sea correcta.</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">sistema_notas.py · fase 2</span>
+            </div>
+<pre><span class="kw">def</span> <span class="fn">pedir_nota</span>(materia):
+    <span class="str">"""Pide una nota válida (0-5) repetidamente hasta obtenerla."""</span>
+    <span class="kw">while</span> <span class="kw">True</span>:
+        <span class="kw">try</span>:
+            nota = <span class="builtin">float</span>(<span class="builtin">input</span>(<span class="str">f"  Nota de {materia}: "</span>))
+            <span class="kw">if</span> <span class="num">0</span> &lt;= nota &lt;= <span class="num">5</span>:
+                <span class="kw">return</span> nota
+            <span class="builtin">print</span>(<span class="str">"  ⚠ La nota debe estar entre 0 y 5"</span>)
+        <span class="kw">except</span> <span class="builtin">ValueError</span>:
+            <span class="builtin">print</span>(<span class="str">"  ⚠ Debe ser un número"</span>)
+
+
+<span class="kw">def</span> <span class="fn">registrar_estudiante</span>():
+    <span class="builtin">print</span>(<span class="str">"\n--- NUEVO ESTUDIANTE ---"</span>)
+    nombre = <span class="builtin">input</span>(<span class="str">"Nombre completo: "</span>).<span class="fn">strip</span>()
+
+    <span class="kw">if</span> <span class="kw">not</span> nombre:
+        <span class="builtin">print</span>(<span class="str">"⚠ El nombre no puede estar vacío"</span>)
+        <span class="kw">return</span>
+
+    <span class="kw">try</span>:
+        edad = <span class="builtin">int</span>(<span class="builtin">input</span>(<span class="str">"Edad: "</span>))
+    <span class="kw">except</span> <span class="builtin">ValueError</span>:
+        <span class="builtin">print</span>(<span class="str">"⚠ Edad inválida"</span>)
+        <span class="kw">return</span>
+
+    notas = {}
+    <span class="kw">for</span> materia <span class="kw">in</span> MATERIAS:
+        notas[materia] = <span class="fn">pedir_nota</span>(materia)
+
+    curso.<span class="fn">append</span>({
+        <span class="str">"nombre"</span>: nombre,
+        <span class="str">"edad"</span>: edad,
+        <span class="str">"notas"</span>: notas
+    })
+    <span class="builtin">print</span>(<span class="str">f"\n✓ {nombre} registrado/a correctamente"</span>)</pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- FASE 3 -->
+      <article class="lesson">
+        <header class="lesson-header">
+          <span class="lesson-num">FASE 3</span>
+          <h2 class="lesson-title">Mostrar y buscar estudiantes</h2>
+        </header>
+        <div class="lesson-body">
+          <div class="prose">
+            <p>Necesitamos funciones para listar todos los estudiantes con sus promedios, y para buscar uno específico por nombre.</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">sistema_notas.py · fase 3</span>
+            </div>
+<pre><span class="kw">def</span> <span class="fn">promedio_individual</span>(estudiante):
+    notas = <span class="builtin">list</span>(estudiante[<span class="str">"notas"</span>].<span class="fn">values</span>())
+    <span class="kw">return</span> <span class="builtin">sum</span>(notas) / <span class="builtin">len</span>(notas)
+
+
+<span class="kw">def</span> <span class="fn">mostrar_estudiante</span>(est):
+    prom = <span class="fn">promedio_individual</span>(est)
+    estado = <span class="str">"✓ Aprobado"</span> <span class="kw">if</span> prom &gt;= <span class="num">3.0</span> <span class="kw">else</span> <span class="str">"✗ Reprobado"</span>
+    <span class="builtin">print</span>(<span class="str">f"\n  {est['nombre']} ({est['edad']} años)"</span>)
+    <span class="kw">for</span> materia, nota <span class="kw">in</span> est[<span class="str">"notas"</span>].<span class="fn">items</span>():
+        <span class="builtin">print</span>(<span class="str">f"    {materia}: {nota}"</span>)
+    <span class="builtin">print</span>(<span class="str">f"    Promedio: {prom:.2f}  →  {estado}"</span>)
+
+
+<span class="kw">def</span> <span class="fn">ver_todos</span>():
+    <span class="kw">if</span> <span class="kw">not</span> curso:
+        <span class="builtin">print</span>(<span class="str">"\n📭 No hay estudiantes registrados"</span>)
+        <span class="kw">return</span>
+
+    <span class="builtin">print</span>(<span class="str">f"\n=== LISTADO DE ESTUDIANTES ({len(curso)}) ==="</span>)
+    <span class="kw">for</span> est <span class="kw">in</span> curso:
+        <span class="fn">mostrar_estudiante</span>(est)
+
+
+<span class="kw">def</span> <span class="fn">buscar</span>():
+    <span class="kw">if</span> <span class="kw">not</span> curso:
+        <span class="builtin">print</span>(<span class="str">"\n📭 Sin estudiantes para buscar"</span>)
+        <span class="kw">return</span>
+
+    consulta = <span class="builtin">input</span>(<span class="str">"\nNombre a buscar: "</span>).<span class="fn">lower</span>().<span class="fn">strip</span>()
+    encontrados = [e <span class="kw">for</span> e <span class="kw">in</span> curso <span class="kw">if</span> consulta <span class="kw">in</span> e[<span class="str">"nombre"</span>].<span class="fn">lower</span>()]
+
+    <span class="kw">if</span> <span class="kw">not</span> encontrados:
+        <span class="builtin">print</span>(<span class="str">"❌ No se encontró ningún estudiante"</span>)
+    <span class="kw">else</span>:
+        <span class="builtin">print</span>(<span class="str">f"\nSe encontraron {len(encontrados)} resultado(s):"</span>)
+        <span class="kw">for</span> e <span class="kw">in</span> encontrados:
+            <span class="fn">mostrar_estudiante</span>(e)</pre>
+          </div>
+
+          <div class="callout tip">
+            <div class="callout-label">List comprehension</div>
+            <p>La línea <code>[e for e in curso if consulta in e["nombre"].lower()]</code> es una <strong>comprensión de listas</strong>: una forma compacta de filtrar una lista. Equivale a un <code>for</code> con un <code>if</code> dentro, todo en una línea.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- FASE 4 -->
+      <article class="lesson">
+        <header class="lesson-header">
+          <span class="lesson-num">FASE 4</span>
+          <h2 class="lesson-title">Estadísticas y reportes</h2>
+        </header>
+        <div class="lesson-body">
+          <div class="prose">
+            <p>Ahora generamos información útil del grupo: promedio general del curso, ranking de mejores estudiantes y lista de quienes necesitan apoyo.</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">sistema_notas.py · fase 4</span>
+            </div>
+<pre><span class="kw">def</span> <span class="fn">promedio_curso</span>():
+    <span class="kw">if</span> <span class="kw">not</span> curso:
+        <span class="builtin">print</span>(<span class="str">"\n📭 No hay estudiantes"</span>)
+        <span class="kw">return</span>
+
+    promedios = [<span class="fn">promedio_individual</span>(e) <span class="kw">for</span> e <span class="kw">in</span> curso]
+    general = <span class="builtin">sum</span>(promedios) / <span class="builtin">len</span>(promedios)
+    aprobados = <span class="builtin">sum</span>(<span class="num">1</span> <span class="kw">for</span> p <span class="kw">in</span> promedios <span class="kw">if</span> p &gt;= <span class="num">3.0</span>)
+
+    <span class="builtin">print</span>(<span class="str">f"\n=== ESTADÍSTICAS DEL CURSO ==="</span>)
+    <span class="builtin">print</span>(<span class="str">f"  Estudiantes:     {len(curso)}"</span>)
+    <span class="builtin">print</span>(<span class="str">f"  Promedio:        {general:.2f}"</span>)
+    <span class="builtin">print</span>(<span class="str">f"  Aprobados:       {aprobados} ({aprobados/len(curso)*100:.0f}%)"</span>)
+    <span class="builtin">print</span>(<span class="str">f"  Reprobados:      {len(curso) - aprobados}"</span>)
+    <span class="builtin">print</span>(<span class="str">f"  Promedio máximo: {max(promedios):.2f}"</span>)
+    <span class="builtin">print</span>(<span class="str">f"  Promedio mínimo: {min(promedios):.2f}"</span>)
+
+
+<span class="kw">def</span> <span class="fn">reporte_ranking</span>():
+    <span class="kw">if</span> <span class="kw">not</span> curso:
+        <span class="builtin">print</span>(<span class="str">"\n📭 No hay estudiantes"</span>)
+        <span class="kw">return</span>
+
+    <span class="comment"># Ordenamos por promedio, descendente</span>
+    ordenados = <span class="builtin">sorted</span>(curso, key=promedio_individual, reverse=<span class="kw">True</span>)
+
+    <span class="builtin">print</span>(<span class="str">"\n🏆 TOP 3 — MEJORES PROMEDIOS"</span>)
+    <span class="kw">for</span> i, est <span class="kw">in</span> <span class="builtin">enumerate</span>(ordenados[:<span class="num">3</span>], <span class="num">1</span>):
+        prom = <span class="fn">promedio_individual</span>(est)
+        <span class="builtin">print</span>(<span class="str">f"  {i}. {est['nombre']} → {prom:.2f}"</span>)
+
+    <span class="builtin">print</span>(<span class="str">"\n⚠ ESTUDIANTES EN RIESGO (promedio &lt; 3.0)"</span>)
+    riesgo = [e <span class="kw">for</span> e <span class="kw">in</span> curso <span class="kw">if</span> <span class="fn">promedio_individual</span>(e) &lt; <span class="num">3.0</span>]
+    <span class="kw">if</span> <span class="kw">not</span> riesgo:
+        <span class="builtin">print</span>(<span class="str">"  🎉 ¡Nadie en riesgo!"</span>)
+    <span class="kw">else</span>:
+        <span class="kw">for</span> est <span class="kw">in</span> riesgo:
+            <span class="builtin">print</span>(<span class="str">f"  · {est['nombre']} → {promedio_individual(est):.2f}"</span>)</pre>
+          </div>
+
+          <div class="callout note">
+            <div class="callout-label">sorted() con key</div>
+            <p>La función <code>sorted()</code> puede ordenar listas complejas si le dices <strong>según qué criterio</strong>. Aquí le pasamos <code>key=promedio_individual</code>, lo que significa: "para cada elemento, calcula su promedio y úsalo para ordenar". Con <code>reverse=True</code> se ordena de mayor a menor.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- FASE 5 -->
+      <article class="lesson">
+        <header class="lesson-header">
+          <span class="lesson-num">FASE 5</span>
+          <h2 class="lesson-title">Persistencia: guardar y cargar</h2>
+        </header>
+        <div class="lesson-body">
+          <div class="prose">
+            <p>Para que los datos no se pierdan al cerrar el programa, guardamos todo en un archivo. Usamos formato CSV simple: una línea por estudiante con campos separados por comas.</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">sistema_notas.py · fase 5</span>
+            </div>
+<pre><span class="kw">def</span> <span class="fn">guardar</span>():
+    <span class="kw">if</span> <span class="kw">not</span> curso:
+        <span class="builtin">print</span>(<span class="str">"\n📭 No hay datos para guardar"</span>)
+        <span class="kw">return</span>
+
+    <span class="kw">try</span>:
+        <span class="kw">with</span> <span class="builtin">open</span>(ARCHIVO, <span class="str">"w"</span>, encoding=<span class="str">"utf-8"</span>) <span class="kw">as</span> f:
+            <span class="kw">for</span> est <span class="kw">in</span> curso:
+                notas_str = <span class="str">","</span>.<span class="fn">join</span>(<span class="builtin">str</span>(n) <span class="kw">for</span> n <span class="kw">in</span> est[<span class="str">"notas"</span>].<span class="fn">values</span>())
+                linea = <span class="str">f"{est['nombre']};{est['edad']};{notas_str}\n"</span>
+                f.<span class="fn">write</span>(linea)
+        <span class="builtin">print</span>(<span class="str">f"\n✓ {len(curso)} estudiantes guardados en {ARCHIVO}"</span>)
+    <span class="kw">except</span> <span class="builtin">Exception</span> <span class="kw">as</span> e:
+        <span class="builtin">print</span>(<span class="str">f"❌ Error al guardar: {e}"</span>)
+
+
+<span class="kw">def</span> <span class="fn">cargar</span>():
+    <span class="kw">global</span> curso
+    <span class="kw">try</span>:
+        <span class="kw">with</span> <span class="builtin">open</span>(ARCHIVO, <span class="str">"r"</span>, encoding=<span class="str">"utf-8"</span>) <span class="kw">as</span> f:
+            curso = []
+            <span class="kw">for</span> linea <span class="kw">in</span> f:
+                linea = linea.<span class="fn">strip</span>()
+                <span class="kw">if</span> <span class="kw">not</span> linea:
+                    <span class="kw">continue</span>
+                partes = linea.<span class="fn">split</span>(<span class="str">";"</span>)
+                nombre = partes[<span class="num">0</span>]
+                edad = <span class="builtin">int</span>(partes[<span class="num">1</span>])
+                valores = [<span class="builtin">float</span>(n) <span class="kw">for</span> n <span class="kw">in</span> partes[<span class="num">2</span>].<span class="fn">split</span>(<span class="str">","</span>)]
+                notas = <span class="builtin">dict</span>(<span class="builtin">zip</span>(MATERIAS, valores))
+                curso.<span class="fn">append</span>({<span class="str">"nombre"</span>: nombre, <span class="str">"edad"</span>: edad, <span class="str">"notas"</span>: notas})
+        <span class="builtin">print</span>(<span class="str">f"\n✓ {len(curso)} estudiantes cargados desde {ARCHIVO}"</span>)
+    <span class="kw">except</span> <span class="builtin">FileNotFoundError</span>:
+        <span class="builtin">print</span>(<span class="str">f"\n❌ No existe el archivo {ARCHIVO}"</span>)
+    <span class="kw">except</span> <span class="builtin">Exception</span> <span class="kw">as</span> e:
+        <span class="builtin">print</span>(<span class="str">f"\n❌ Error al cargar: {e}"</span>)</pre>
+          </div>
+
+          <div class="callout tip">
+            <div class="callout-label">Truco: zip + dict</div>
+            <p>La combinación <code>dict(zip(MATERIAS, valores))</code> empareja cada materia con su nota correspondiente. Si <code>MATERIAS = ["Mat", "Esp"]</code> y <code>valores = [4.5, 3.8]</code>, produce <code>{"Mat": 4.5, "Esp": 3.8}</code>. Muy útil para construir diccionarios sobre la marcha.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- FASE 6 -->
+      <article class="lesson">
+        <header class="lesson-header">
+          <span class="lesson-num">FASE 6</span>
+          <h2 class="lesson-title">El programa principal</h2>
+        </header>
+        <div class="lesson-body">
+          <div class="prose">
+            <p>Finalmente, el ciclo principal une todo. Llama al menú, recibe la opción del usuario y ejecuta la función correspondiente.</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">sistema_notas.py · main</span>
+            </div>
+<pre><span class="kw">def</span> <span class="fn">main</span>():
+    <span class="builtin">print</span>(<span class="str">"Bienvenido al Sistema de Notas 11°"</span>)
+
+    <span class="kw">while</span> <span class="kw">True</span>:
+        opcion = <span class="fn">mostrar_menu</span>()
+
+        <span class="kw">if</span> opcion == <span class="str">"1"</span>:
+            <span class="fn">registrar_estudiante</span>()
+        <span class="kw">elif</span> opcion == <span class="str">"2"</span>:
+            <span class="fn">ver_todos</span>()
+        <span class="kw">elif</span> opcion == <span class="str">"3"</span>:
+            <span class="fn">buscar</span>()
+        <span class="kw">elif</span> opcion == <span class="str">"4"</span>:
+            <span class="fn">promedio_curso</span>()
+        <span class="kw">elif</span> opcion == <span class="str">"5"</span>:
+            <span class="fn">reporte_ranking</span>()
+        <span class="kw">elif</span> opcion == <span class="str">"6"</span>:
+            <span class="fn">guardar</span>()
+        <span class="kw">elif</span> opcion == <span class="str">"7"</span>:
+            <span class="fn">cargar</span>()
+        <span class="kw">elif</span> opcion == <span class="str">"0"</span>:
+            <span class="builtin">print</span>(<span class="str">"\n👋 ¡Hasta luego!"</span>)
+            <span class="kw">break</span>
+        <span class="kw">else</span>:
+            <span class="builtin">print</span>(<span class="str">"⚠ Opción no válida"</span>)
+
+
+<span class="kw">if</span> __name__ == <span class="str">"__main__"</span>:
+    <span class="fn">main</span>()</pre>
+          </div>
+
+          <div class="callout note">
+            <div class="callout-label">¿Qué es if __name__ == "__main__"?</div>
+            <p>Es la forma estándar de Python para indicar "esto solo se ejecuta si el archivo se corre directamente". Si alguien <em>importa</em> tu archivo desde otro programa, ese bloque no se ejecutará automáticamente. Es una buena práctica que verás en casi todos los proyectos profesionales.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- CIERRE -->
+      <article class="lesson">
+        <header class="lesson-header">
+          <span class="lesson-num">CIERRE</span>
+          <h2 class="lesson-title">Próximos pasos</h2>
+        </header>
+        <div class="lesson-body">
+          <div class="prose">
+            <p>Felicitaciones: acabas de construir un programa que integra <strong>todo</strong> lo que viste en el curso. Si quieres seguir mejorándolo, aquí van algunas ideas:</p>
+          </div>
+
+          <div class="two-col">
+            <div class="concept">
+              <div class="concept-label">MEJORAS FÁCILES</div>
+              <h3 class="concept-title">Para practicar</h3>
+              <div class="prose">
+                <ul>
+                  <li>Agregar opción para <strong>editar</strong> notas de un estudiante.</li>
+                  <li>Agregar opción para <strong>eliminar</strong> un estudiante.</li>
+                  <li>Que el programa <strong>cargue automáticamente</strong> el archivo al iniciar.</li>
+                  <li>Validar que no se repitan nombres.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="concept">
+              <div class="concept-label">MEJORAS AVANZADAS</div>
+              <h3 class="concept-title">Para crecer</h3>
+              <div class="prose">
+                <ul>
+                  <li>Aprender <strong>JSON</strong> y guardar los datos en ese formato (más limpio que CSV).</li>
+                  <li>Crear una <strong>interfaz gráfica</strong> con la librería <code>tkinter</code>.</li>
+                  <li>Conectar con una <strong>base de datos</strong> como SQLite.</li>
+                  <li>Subir el proyecto a <strong>GitHub</strong>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout tip">
+            <div class="callout-label">El camino continúa</div>
+            <p>Has aprendido los fundamentos de Python. Desde aquí, el camino se abre en muchas direcciones: desarrollo web con <strong>Flask</strong> o <strong>Django</strong>, ciencia de datos con <strong>pandas</strong>, inteligencia artificial con <strong>scikit-learn</strong>, automatización, juegos con <strong>pygame</strong>... Lo importante: seguir programando proyectos reales. La práctica es la única forma de mejorar.</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="page-nav">
+      <a href="07-ejercicios.html">
+        <span class="page-nav-label">← Anterior</span>
+        <span class="page-nav-title">Ejercicios</span>
+      </a>
+      <div class="page-nav-empty"></div>
+    </div>
+
+    <div class="footer">
+      <span>Curso Python · Grado 11° · v.2.0</span>
+      <span>🐍 Hecho para estudiantes</span>
+    </div>
+
+  </main>
+</div>
+
+<script src="assets/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curso de Python · Grado 11°</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700;9..144,900&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* Hero específico del index */
+.hero {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 60px;
+  align-items: end;
+  margin-bottom: 80px;
+}
+.hero-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: clamp(48px, 8vw, 120px);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+.hero-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+.hero-sub {
+  margin-top: 28px;
+  font-size: 19px;
+  color: var(--ink-soft);
+  max-width: 520px;
+  line-height: 1.5;
+}
+.hero-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero-meta::before {
+  content: '';
+  width: 36px;
+  height: 1px;
+  background: var(--ink);
+}
+.hero-card {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.8;
+  position: relative;
+  overflow: hidden;
+}
+.hero-card::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  gap: 6px;
+  width: 38px;
+  height: 8px;
+  background:
+    radial-gradient(circle at 4px 4px, #FF5F57 3px, transparent 3px),
+    radial-gradient(circle at 18px 4px, #FEBC2E 3px, transparent 3px),
+    radial-gradient(circle at 32px 4px, #28C840 3px, transparent 3px);
+}
+.hero-card-content { margin-top: 24px; }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 40px; }
+}
+
+/* Stats */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  margin-bottom: 80px;
+}
+.stat {
+  padding: 28px 24px;
+  border-right: 1px solid var(--line);
+}
+.stat:last-child { border-right: none; }
+.stat-value {
+  font-family: 'Fraunces', serif;
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.stat-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+@media (max-width: 768px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(2) { border-right: none; }
+  .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--line); }
+  .stat-value { font-size: 32px; }
+}
+
+/* Section title */
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 48px;
+}
+.section-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent-2);
+}
+
+/* Unit grid */
+.unit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 80px;
+}
+.unit-card {
+  background: var(--bg-card);
+  padding: 32px 28px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: background 0.25s, color 0.25s;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 220px;
+  cursor: pointer;
+}
+.unit-card:hover { background: var(--ink); color: var(--bg); }
+.unit-card:hover .unit-num { color: var(--accent-3); }
+.unit-card:hover .unit-arrow { transform: translate(4px, -4px); }
+
+.unit-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.unit-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+.unit-arrow { font-size: 22px; transition: transform 0.25s; }
+.unit-title {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  margin-top: 8px;
+}
+.unit-desc {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-top: auto;
+}
+.unit-card:hover .unit-desc { color: rgba(244,239,230,0.7); }
+@media (max-width: 900px) { .unit-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .unit-grid { grid-template-columns: 1fr; } }
+
+/* Quote block */
+.quote-block {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 80px 60px;
+  border-radius: var(--radius-lg);
+  margin-bottom: 60px;
+  position: relative;
+  overflow: hidden;
+}
+.quote-block::before {
+  content: '"';
+  position: absolute;
+  top: -60px;
+  left: 20px;
+  font-family: 'Fraunces', serif;
+  font-size: 360px;
+  font-weight: 900;
+  opacity: 0.08;
+  line-height: 1;
+}
+.quote-text {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  max-width: 800px;
+  position: relative;
+  z-index: 2;
+}
+.quote-text span { color: var(--accent-3); }
+.quote-author {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 32px;
+  color: rgba(244,239,230,0.7);
+}
+@media (max-width: 768px) { .quote-block { padding: 60px 30px; } }
+</style>
+</head>
+<body>
+
+<button class="burger" onclick="toggleSidebar()" aria-label="Menú">☰</button>
+
+<div class="layout">
+
+  <!-- ============== SIDEBAR ============== -->
+  <aside class="sidebar">
+    <a href="index.html" class="sidebar-brand">
+      <span class="sidebar-mark">π</span>
+      <span class="sidebar-brand-text">
+        <span class="sidebar-brand-title">Python</span>
+        <span class="sidebar-brand-sub">CURSO · 11°</span>
+      </span>
+    </a>
+
+    <div class="sidebar-section">Inicio</div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html"><span class="nav-num">00</span>Presentación</a></li>
+    </ul>
+
+    <div class="sidebar-section">Unidades</div>
+    <ul class="sidebar-nav">
+      <li><a href="01-fundamentos.html"><span class="nav-num">01</span>Fundamentos</a></li>
+      <li><a href="02-operadores-condicionales.html"><span class="nav-num">02</span>Lógica y decisiones</a></li>
+      <li><a href="03-ciclos.html"><span class="nav-num">03</span>Ciclos</a></li>
+      <li><a href="04-colecciones.html"><span class="nav-num">04</span>Colecciones</a></li>
+      <li><a href="05-funciones.html"><span class="nav-num">05</span>Funciones</a></li>
+      <li><a href="06-archivos-errores.html"><span class="nav-num">06</span>Archivos y errores</a></li>
+    </ul>
+
+    <div class="sidebar-section">Práctica</div>
+    <ul class="sidebar-nav">
+      <li><a href="07-ejercicios.html"><span class="nav-num">07</span>Ejercicios</a></li>
+      <li><a href="08-proyecto.html"><span class="nav-num">08</span>Proyecto final</a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      v.2.0 · 2026<br>
+      Hecho con 🐍 para 11°
+    </div>
+  </aside>
+
+  <!-- ============== MAIN ============== -->
+  <main class="main">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <div class="hero-meta">Curso completo · Grado 11°</div>
+        <h1 class="hero-title">Aprende a<br>programar <em>en Python.</em></h1>
+        <p class="hero-sub">Un recorrido completo, desde tu primera línea de código hasta tu primer proyecto real. Pensado para estudiantes que empiezan desde cero, con teoría clara, diagramas visuales y muchísima práctica.</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-content">
+<span class="comment"># tu camino empieza aquí</span>
+<span class="kw">def</span> <span class="fn">empezar</span>(curso):
+    <span class="kw">for</span> tema <span class="kw">in</span> curso:
+        <span class="builtin">print</span>(<span class="str">f"Aprendiendo: {tema}"</span>)
+    <span class="kw">return</span> <span class="str">"¡Listo para programar! 🚀"</span>
+
+<span class="builtin">print</span>(<span class="fn">empezar</span>([<span class="str">"Python"</span>, <span class="str">"Lógica"</span>, <span class="str">"Vida"</span>]))
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+      <div class="stat">
+        <div class="stat-value">8</div>
+        <div class="stat-label">Unidades</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">60+</div>
+        <div class="stat-label">Ejemplos</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">12</div>
+        <div class="stat-label">Ejercicios</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">1</div>
+        <div class="stat-label">Proyecto Final</div>
+      </div>
+    </section>
+
+    <!-- UNIDADES -->
+    <h2 class="section-title">El plan de <em>estudio</em>.</h2>
+
+    <div class="unit-grid">
+      <a href="01-fundamentos.html" class="unit-card">
+        <div class="unit-top"><span class="unit-num">UNIDAD 01</span><span class="unit-arrow">↗</span></div>
+        <h3 class="unit-title">Fundamentos</h3>
+        <p class="unit-desc">Qué es Python, cómo instalarlo, variables, tipos de datos y entrada/salida.</p>
+      </a>
+      <a href="02-operadores-condicionales.html" class="unit-card">
+        <div class="unit-top"><span class="unit-num">UNIDAD 02</span><span class="unit-arrow">↗</span></div>
+        <h3 class="unit-title">Lógica y decisiones</h3>
+        <p class="unit-desc">Operadores aritméticos, lógicos, condicionales con diagramas de flujo.</p>
+      </a>
+      <a href="03-ciclos.html" class="unit-card">
+        <div class="unit-top"><span class="unit-num">UNIDAD 03</span><span class="unit-arrow">↗</span></div>
+        <h3 class="unit-title">Ciclos</h3>
+        <p class="unit-desc">Repeticiones con for y while, control de flujo y trazas paso a paso.</p>
+      </a>
+      <a href="04-colecciones.html" class="unit-card">
+        <div class="unit-top"><span class="unit-num">UNIDAD 04</span><span class="unit-arrow">↗</span></div>
+        <h3 class="unit-title">Colecciones</h3>
+        <p class="unit-desc">Listas, tuplas, diccionarios y sets visualizados en diagramas.</p>
+      </a>
+      <a href="05-funciones.html" class="unit-card">
+        <div class="unit-top"><span class="unit-num">UNIDAD 05</span><span class="unit-arrow">↗</span></div>
+        <h3 class="unit-title">Funciones</h3>
+        <p class="unit-desc">Cómo crear funciones, parámetros, retorno y alcance de variables.</p>
+      </a>
+      <a href="06-archivos-errores.html" class="unit-card">
+        <div class="unit-top"><span class="unit-num">UNIDAD 06</span><span class="unit-arrow">↗</span></div>
+        <h3 class="unit-title">Archivos y errores</h3>
+        <p class="unit-desc">Leer y escribir archivos, manejar excepciones y prevenir fallos.</p>
+      </a>
+      <a href="07-ejercicios.html" class="unit-card">
+        <div class="unit-top"><span class="unit-num">UNIDAD 07</span><span class="unit-arrow">↗</span></div>
+        <h3 class="unit-title">Ejercicios</h3>
+        <p class="unit-desc">12 ejercicios prácticos por niveles: básico, intermedio y avanzado.</p>
+      </a>
+      <a href="08-proyecto.html" class="unit-card">
+        <div class="unit-top"><span class="unit-num">UNIDAD 08</span><span class="unit-arrow">↗</span></div>
+        <h3 class="unit-title">Proyecto final</h3>
+        <p class="unit-desc">Sistema de gestión de notas que integra todo lo aprendido.</p>
+      </a>
+      <a href="01-fundamentos.html" class="unit-card">
+        <div class="unit-top"><span class="unit-num">EMPEZAR</span><span class="unit-arrow">→</span></div>
+        <h3 class="unit-title" style="color: var(--accent);">Comienza aquí ↗</h3>
+        <p class="unit-desc">Pulsa para iniciar el curso desde la primera unidad.</p>
+      </a>
+    </div>
+
+    <!-- QUOTE -->
+    <section class="quote-block">
+      <p class="quote-text">"La mejor manera de aprender a programar <span>es programando.</span> Todo lo demás es preparación."</p>
+      <div class="quote-author">— Lema del curso</div>
+    </section>
+
+    <div class="footer">
+      <span>Curso Python · Grado 11° · v.2.0</span>
+      <span>Hecho para estudiantes que empiezan 🐍</span>
+    </div>
+
+  </main>
+</div>
+
+<script src="assets/script.js"></script>
+</body>
+</html>

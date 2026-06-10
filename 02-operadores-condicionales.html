@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lógica y decisiones · Curso Python</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700;9..144,900&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<button class="burger" onclick="toggleSidebar()" aria-label="Menú">☰</button>
+
+<div class="layout">
+  <aside class="sidebar">
+    <a href="index.html" class="sidebar-brand">
+      <span class="sidebar-mark">π</span>
+      <span class="sidebar-brand-text">
+        <span class="sidebar-brand-title">Python</span>
+        <span class="sidebar-brand-sub">CURSO · 11°</span>
+      </span>
+    </a>
+
+    <div class="sidebar-section">Inicio</div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html"><span class="nav-num">00</span>Presentación</a></li>
+    </ul>
+
+    <div class="sidebar-section">Unidades</div>
+    <ul class="sidebar-nav">
+      <li><a href="01-fundamentos.html"><span class="nav-num">01</span>Fundamentos</a></li>
+      <li><a href="02-operadores-condicionales.html"><span class="nav-num">02</span>Lógica y decisiones</a></li>
+      <li><a href="03-ciclos.html"><span class="nav-num">03</span>Ciclos</a></li>
+      <li><a href="04-colecciones.html"><span class="nav-num">04</span>Colecciones</a></li>
+      <li><a href="05-funciones.html"><span class="nav-num">05</span>Funciones</a></li>
+      <li><a href="06-archivos-errores.html"><span class="nav-num">06</span>Archivos y errores</a></li>
+    </ul>
+
+    <div class="sidebar-section">Práctica</div>
+    <ul class="sidebar-nav">
+      <li><a href="07-ejercicios.html"><span class="nav-num">07</span>Ejercicios</a></li>
+      <li><a href="08-proyecto.html"><span class="nav-num">08</span>Proyecto final</a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      v.2.0 · 2026<br>
+      Hecho con 🐍 para 11°
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="page-header">
+      <div class="breadcrumb">
+        <a href="index.html">Curso</a>
+        <span class="breadcrumb-sep">/</span>
+        <span>Unidad 02</span>
+      </div>
+      <h1 class="page-title">Lógica y<br><em>decisiones.</em></h1>
+      <p class="page-subtitle">Operadores aritméticos, comparaciones, operadores lógicos y condicionales. Aquí tu programa empieza a "pensar" y a tomar decisiones según los datos que recibe.</p>
+      <div class="page-meta">
+        <div class="page-meta-item"><strong>3</strong> lecciones</div>
+        <div class="page-meta-item"><strong>10</strong> ejemplos prácticos</div>
+        <div class="page-meta-item"><strong>~50 min</strong> de lectura</div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- LECCIÓN 2.1 -->
+      <article class="lesson" id="operadores">
+        <header class="lesson-header">
+          <span class="lesson-num">LECCIÓN 2.1</span>
+          <h2 class="lesson-title">Operadores aritméticos</h2>
+        </header>
+        <div class="lesson-body">
+          <div class="prose">
+            <h3>Hacer cuentas con Python</h3>
+            <p>Python se comporta como una <strong>calculadora muy potente</strong>. Puedes hacer las operaciones de siempre, pero también algunas que en clase de matemáticas se ven menos.</p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Operador</th><th>Significado</th><th>Ejemplo</th><th>Resultado</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>+</code></td><td>Suma</td><td><code>5 + 3</code></td><td><code>8</code></td></tr>
+                <tr><td><code>-</code></td><td>Resta</td><td><code>10 - 4</code></td><td><code>6</code></td></tr>
+                <tr><td><code>*</code></td><td>Multiplicación</td><td><code>6 * 7</code></td><td><code>42</code></td></tr>
+                <tr><td><code>/</code></td><td>División</td><td><code>10 / 3</code></td><td><code>3.333...</code></td></tr>
+                <tr><td><code>//</code></td><td>División entera</td><td><code>10 // 3</code></td><td><code>3</code></td></tr>
+                <tr><td><code>%</code></td><td>Módulo (residuo)</td><td><code>10 % 3</code></td><td><code>1</code></td></tr>
+                <tr><td><code>**</code></td><td>Potencia</td><td><code>2 ** 5</code></td><td><code>32</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout note">
+            <div class="callout-label">¿Para qué sirve el módulo (%)?</div>
+            <p>El operador <code>%</code> da el <strong>residuo</strong> de una división. Es súper útil para saber si un número es par o impar:</p>
+            <p style="font-family: 'JetBrains Mono', monospace; font-size: 13px; margin-top: 6px;">Si <code>n % 2 == 0</code> → es par<br>Si <code>n % 2 == 1</code> → es impar</p>
+          </div>
+
+          <div class="prose">
+            <h3>Orden de operaciones</h3>
+            <p>Igual que en matemáticas, Python respeta la <strong>jerarquía de operaciones</strong>:</p>
+            <ol>
+              <li>Paréntesis <code>( )</code></li>
+              <li>Potencias <code>**</code></li>
+              <li>Multiplicación, división, módulo <code>* / // %</code></li>
+              <li>Suma y resta <code>+ -</code></li>
+            </ol>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">orden.py</span>
+            </div>
+<pre><span class="comment"># Sin paréntesis: primero * luego +</span>
+<span class="builtin">print</span>(<span class="num">2</span> + <span class="num">3</span> * <span class="num">4</span>)        <span class="comment"># → 14</span>
+
+<span class="comment"># Con paréntesis: primero ( ) luego *</span>
+<span class="builtin">print</span>((<span class="num">2</span> + <span class="num">3</span>) * <span class="num">4</span>)      <span class="comment"># → 20</span>
+
+<span class="comment"># Cálculo del IMC</span>
+peso = <span class="num">65</span>
+estatura = <span class="num">1.70</span>
+imc = peso / (estatura ** <span class="num">2</span>)
+<span class="builtin">print</span>(<span class="builtin">round</span>(imc, <span class="num">2</span>))        <span class="comment"># → 22.49</span></pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- LECCIÓN 2.2 -->
+      <article class="lesson" id="comparaciones-logicos">
+        <header class="lesson-header">
+          <span class="lesson-num">LECCIÓN 2.2</span>
+          <h2 class="lesson-title">Comparaciones y operadores lógicos</h2>
+        </header>
+        <div class="lesson-body">
+          <div class="two-col">
+            <div>
+              <div class="prose">
+                <h3>Comparar valores</h3>
+                <p>Los <strong>operadores de comparación</strong> sirven para preguntarle algo a Python. La respuesta siempre será <code>True</code> o <code>False</code>.</p>
+              </div>
+              <div class="table-wrap" style="margin-top: 14px;">
+                <table>
+                  <thead><tr><th>Operador</th><th>Significado</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>==</code></td><td>Es igual a</td></tr>
+                    <tr><td><code>!=</code></td><td>Es diferente de</td></tr>
+                    <tr><td><code>&gt;</code></td><td>Mayor que</td></tr>
+                    <tr><td><code>&lt;</code></td><td>Menor que</td></tr>
+                    <tr><td><code>&gt;=</code></td><td>Mayor o igual</td></tr>
+                    <tr><td><code>&lt;=</code></td><td>Menor o igual</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <div class="prose">
+                <h3>Combinar condiciones</h3>
+                <p>A veces necesitas evaluar varias cosas a la vez. Para eso están los <strong>operadores lógicos</strong>:</p>
+              </div>
+              <div class="table-wrap" style="margin-top: 14px;">
+                <table>
+                  <thead><tr><th>Operador</th><th>Significado</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>and</code></td><td>Las DOS deben ser verdaderas</td></tr>
+                    <tr><td><code>or</code></td><td>Al menos UNA debe ser verdadera</td></tr>
+                    <tr><td><code>not</code></td><td>Invierte el valor</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout warn">
+            <div class="callout-label">Error frecuente</div>
+            <p>No confundir <code>=</code> con <code>==</code>. El primero <strong>asigna</strong> un valor (<code>edad = 17</code>) y el segundo <strong>compara</strong> dos valores (<code>edad == 17</code>).</p>
+          </div>
+
+          <div class="prose">
+            <h3>Tabla de verdad</h3>
+            <p>Esta es la forma estándar de visualizar cómo se combinan los operadores lógicos:</p>
+          </div>
+
+          <div class="diagram-wrap">
+            <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diag-truth-title">
+              <title id="diag-truth-title">Tablas de verdad de and, or, not</title>
+              <g font-family="JetBrains Mono, monospace" font-size="13">
+                <!-- AND -->
+                <text x="80" y="30" text-anchor="middle" font-weight="700" font-size="14" font-family="Fraunces, serif" fill="#D2451E">AND</text>
+                <g transform="translate(20,50)">
+                  <rect width="120" height="30" fill="#1A1A1A"/>
+                  <text x="20" y="20" fill="#F4EFE6">A</text>
+                  <text x="60" y="20" fill="#F4EFE6">B</text>
+                  <text x="100" y="20" fill="#E8B84A">A∧B</text>
+                </g>
+                <g transform="translate(20,80)" fill="#3A3A3A">
+                  <rect width="120" height="30" fill="#FBF8F2" stroke="#D9D0BE"/>
+                  <text x="20" y="20">T</text><text x="60" y="20">T</text><text x="100" y="20" fill="#2D5A3D" font-weight="600">T</text>
+                </g>
+                <g transform="translate(20,110)">
+                  <rect width="120" height="30" fill="#FBF8F2" stroke="#D9D0BE"/>
+                  <text x="20" y="20">T</text><text x="60" y="20">F</text><text x="100" y="20" fill="#D2451E" font-weight="600">F</text>
+                </g>
+                <g transform="translate(20,140)">
+                  <rect width="120" height="30" fill="#FBF8F2" stroke="#D9D0BE"/>
+                  <text x="20" y="20">F</text><text x="60" y="20">T</text><text x="100" y="20" fill="#D2451E" font-weight="600">F</text>
+                </g>
+                <g transform="translate(20,170)">
+                  <rect width="120" height="30" fill="#FBF8F2" stroke="#D9D0BE"/>
+                  <text x="20" y="20">F</text><text x="60" y="20">F</text><text x="100" y="20" fill="#D2451E" font-weight="600">F</text>
+                </g>
+
+                <!-- OR -->
+                <text x="240" y="30" text-anchor="middle" font-weight="700" font-size="14" font-family="Fraunces, serif" fill="#2E4F8C">OR</text>
+                <g transform="translate(180,50)">
+                  <rect width="120" height="30" fill="#1A1A1A"/>
+                  <text x="20" y="20" fill="#F4EFE6">A</text>
+                  <text x="60" y="20" fill="#F4EFE6">B</text>
+                  <text x="100" y="20" fill="#E8B84A">A∨B</text>
+                </g>
+                <g transform="translate(180,80)">
+                  <rect width="120" height="30" fill="#FBF8F2" stroke="#D9D0BE"/>
+                  <text x="20" y="20">T</text><text x="60" y="20">T</text><text x="100" y="20" fill="#2D5A3D" font-weight="600">T</text>
+                </g>
+                <g transform="translate(180,110)">
+                  <rect width="120" height="30" fill="#FBF8F2" stroke="#D9D0BE"/>
+                  <text x="20" y="20">T</text><text x="60" y="20">F</text><text x="100" y="20" fill="#2D5A3D" font-weight="600">T</text>
+                </g>
+                <g transform="translate(180,140)">
+                  <rect width="120" height="30" fill="#FBF8F2" stroke="#D9D0BE"/>
+                  <text x="20" y="20">F</text><text x="60" y="20">T</text><text x="100" y="20" fill="#2D5A3D" font-weight="600">T</text>
+                </g>
+                <g transform="translate(180,170)">
+                  <rect width="120" height="30" fill="#FBF8F2" stroke="#D9D0BE"/>
+                  <text x="20" y="20">F</text><text x="60" y="20">F</text><text x="100" y="20" fill="#D2451E" font-weight="600">F</text>
+                </g>
+
+                <!-- NOT -->
+                <text x="420" y="30" text-anchor="middle" font-weight="700" font-size="14" font-family="Fraunces, serif" fill="#8B4789">NOT</text>
+                <g transform="translate(370,50)">
+                  <rect width="100" height="30" fill="#1A1A1A"/>
+                  <text x="20" y="20" fill="#F4EFE6">A</text>
+                  <text x="60" y="20" fill="#E8B84A">¬A</text>
+                </g>
+                <g transform="translate(370,80)">
+                  <rect width="100" height="30" fill="#FBF8F2" stroke="#D9D0BE"/>
+                  <text x="20" y="20">T</text><text x="60" y="20" fill="#D2451E" font-weight="600">F</text>
+                </g>
+                <g transform="translate(370,110)">
+                  <rect width="100" height="30" fill="#FBF8F2" stroke="#D9D0BE"/>
+                  <text x="20" y="20">F</text><text x="60" y="20" fill="#2D5A3D" font-weight="600">T</text>
+                </g>
+
+                <!-- Leyenda -->
+                <g transform="translate(500,55)" font-family="Inter Tight, sans-serif" font-size="11">
+                  <text fill="#6B6359">T = True</text>
+                  <text y="18" fill="#6B6359">F = False</text>
+                  <text y="40" fill="#2D5A3D" font-weight="600">verde = T</text>
+                  <text y="58" fill="#D2451E" font-weight="600">rojo = F</text>
+                </g>
+              </g>
+            </svg>
+            <div class="diagram-caption">Tablas de verdad: cómo se combinan and, or, not</div>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">comparaciones.py</span>
+            </div>
+<pre>edad = <span class="num">17</span>
+nota = <span class="num">3.8</span>
+
+<span class="comment"># Comparaciones simples</span>
+<span class="builtin">print</span>(edad &gt;= <span class="num">18</span>)              <span class="comment"># False</span>
+<span class="builtin">print</span>(nota &gt;= <span class="num">3.0</span>)             <span class="comment"># True</span>
+
+<span class="comment"># Combinaciones con and / or</span>
+<span class="builtin">print</span>(edad &gt;= <span class="num">18</span> <span class="kw">and</span> nota &gt;= <span class="num">3.0</span>)  <span class="comment"># False</span>
+<span class="builtin">print</span>(edad &gt;= <span class="num">18</span> <span class="kw">or</span> nota &gt;= <span class="num">3.0</span>)   <span class="comment"># True</span>
+
+<span class="comment"># Negación</span>
+<span class="builtin">print</span>(<span class="kw">not</span> (nota &gt;= <span class="num">3.0</span>))        <span class="comment"># False</span></pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- LECCIÓN 2.3 -->
+      <article class="lesson" id="condicionales">
+        <header class="lesson-header">
+          <span class="lesson-num">LECCIÓN 2.3</span>
+          <h2 class="lesson-title">Condicionales: if, elif, else</h2>
+        </header>
+        <div class="lesson-body">
+          <div class="prose">
+            <h3>Tomar decisiones en código</h3>
+            <p>Un <strong>condicional</strong> le permite al programa elegir entre varios caminos. Es lo que diferencia un programa "tonto" (que solo sigue pasos en orden) de uno "inteligente" (que reacciona a lo que pasa).</p>
+            <p>En la vida diaria pensamos así todo el tiempo: <em>"si llueve, llevo paraguas; si no, llevo gorra"</em>. En Python se ve igual:</p>
+          </div>
+
+          <div class="two-col">
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-dots"><span></span><span></span><span></span></div>
+                <span class="code-filename">condicional_simple.py</span>
+              </div>
+<pre>nota = <span class="builtin">float</span>(<span class="builtin">input</span>(<span class="str">"Tu nota: "</span>))
+
+<span class="kw">if</span> nota &gt;= <span class="num">3.0</span>:
+    <span class="builtin">print</span>(<span class="str">"¡Aprobaste! 🎉"</span>)
+<span class="kw">else</span>:
+    <span class="builtin">print</span>(<span class="str">"Reprobaste, sigue esforzándote."</span>)</pre>
+            </div>
+
+            <div class="diagram-wrap">
+              <svg viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diag-if-title">
+                <title id="diag-if-title">Diagrama de flujo: if / else</title>
+                <g font-family="JetBrains Mono, monospace">
+                  <!-- inicio -->
+                  <ellipse cx="140" cy="25" rx="60" ry="18" fill="#1A1A1A"/>
+                  <text x="140" y="30" text-anchor="middle" fill="#F4EFE6" font-size="11">inicio</text>
+
+                  <!-- flecha -->
+                  <path d="M 140 43 L 140 60" stroke="#1A1A1A" stroke-width="2" marker-end="url(#a1)"/>
+
+                  <!-- decisión -->
+                  <polygon points="140,65 220,125 140,185 60,125" fill="#FBF8F2" stroke="#D2451E" stroke-width="2"/>
+                  <text x="140" y="120" text-anchor="middle" font-size="11" fill="#1A1A1A">nota</text>
+                  <text x="140" y="135" text-anchor="middle" font-size="11" fill="#1A1A1A">≥ 3.0?</text>
+
+                  <!-- True path -->
+                  <path d="M 220 125 L 245 125 L 245 200 L 195 200" stroke="#2D5A3D" stroke-width="2" fill="none" marker-end="url(#a2)"/>
+                  <text x="252" y="148" font-size="10" fill="#2D5A3D" font-weight="600">sí</text>
+
+                  <!-- False path -->
+                  <path d="M 60 125 L 35 125 L 35 200 L 85 200" stroke="#D2451E" stroke-width="2" fill="none" marker-end="url(#a3)"/>
+                  <text x="20" y="148" font-size="10" fill="#D2451E" font-weight="600">no</text>
+
+                  <!-- Aprobado -->
+                  <rect x="135" y="186" width="120" height="32" rx="6" fill="#2D5A3D"/>
+                  <text x="195" y="206" text-anchor="middle" fill="#F4EFE6" font-size="11">Aprobado</text>
+
+                  <!-- Reprobado -->
+                  <rect x="25" y="186" width="120" height="32" rx="6" fill="#D2451E"/>
+                  <text x="85" y="206" text-anchor="middle" fill="#F4EFE6" font-size="11">Reprobado</text>
+
+                  <!-- fin -->
+                  <path d="M 85 218 L 85 245 L 140 245" stroke="#1A1A1A" stroke-width="2" fill="none"/>
+                  <path d="M 195 218 L 195 245 L 140 245" stroke="#1A1A1A" stroke-width="2" fill="none"/>
+                  <ellipse cx="140" cy="260" rx="40" ry="14" fill="#1A1A1A"/>
+                  <text x="140" y="264" text-anchor="middle" fill="#F4EFE6" font-size="10">fin</text>
+
+                  <defs>
+                    <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1A1A1A"/>
+                    </marker>
+                    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2D5A3D"/>
+                    </marker>
+                    <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 0 L 10 5 L 0 10 z" fill="#D2451E"/>
+                    </marker>
+                  </defs>
+                </g>
+              </svg>
+              <div class="diagram-caption">Flujo del condicional if / else</div>
+            </div>
+          </div>
+
+          <div class="callout warn">
+            <div class="callout-label">La indentación NO es opcional</div>
+            <p>En Python, los <strong>4 espacios</strong> al inicio de la línea <strong>definen qué está dentro del if</strong>. Si olvidas la sangría, el programa fallará. En otros lenguajes esto se hace con llaves <code>{ }</code>, pero Python usa la indentación.</p>
+          </div>
+
+          <div class="prose">
+            <h3>Varias opciones: if / elif / else</h3>
+            <p>Cuando hay más de dos caminos posibles, usamos <code>elif</code> (abreviación de "else if"). Python revisa cada condición <strong>de arriba hacia abajo</strong> y ejecuta la primera que sea verdadera.</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">clasificar_nota.py</span>
+            </div>
+<pre>nota = <span class="builtin">float</span>(<span class="builtin">input</span>(<span class="str">"Ingresa tu nota: "</span>))
+
+<span class="kw">if</span> nota &gt;= <span class="num">4.5</span>:
+    <span class="builtin">print</span>(<span class="str">"Excelente 🌟"</span>)
+<span class="kw">elif</span> nota &gt;= <span class="num">4.0</span>:
+    <span class="builtin">print</span>(<span class="str">"Sobresaliente"</span>)
+<span class="kw">elif</span> nota &gt;= <span class="num">3.0</span>:
+    <span class="builtin">print</span>(<span class="str">"Aceptable"</span>)
+<span class="kw">elif</span> nota &gt;= <span class="num">2.0</span>:
+    <span class="builtin">print</span>(<span class="str">"Insuficiente"</span>)
+<span class="kw">else</span>:
+    <span class="builtin">print</span>(<span class="str">"Deficiente"</span>)</pre>
+          </div>
+
+          <div class="callout tip">
+            <div class="callout-label">Truco del orden</div>
+            <p>En cadenas de <code>elif</code>, el orden importa. Si pones <code>nota &gt;= 3.0</code> antes que <code>nota &gt;= 4.5</code>, Python entrará al primero y nunca llegará al segundo. <strong>Empieza siempre por la condición más estricta.</strong></p>
+          </div>
+
+          <div class="prose">
+            <h3>Condicionales anidados</h3>
+            <p>Un <code>if</code> puede contener otro <code>if</code> dentro. Esto se llama <strong>anidación</strong> y permite tomar decisiones más complejas:</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">puede_votar.py</span>
+            </div>
+<pre>edad = <span class="builtin">int</span>(<span class="builtin">input</span>(<span class="str">"Edad: "</span>))
+nacionalidad = <span class="builtin">input</span>(<span class="str">"¿Eres colombiano? (si/no): "</span>)
+
+<span class="kw">if</span> edad &gt;= <span class="num">18</span>:
+    <span class="kw">if</span> nacionalidad == <span class="str">"si"</span>:
+        <span class="builtin">print</span>(<span class="str">"Puedes votar en Colombia 🗳️"</span>)
+    <span class="kw">else</span>:
+        <span class="builtin">print</span>(<span class="str">"Mayor de edad, pero no puedes votar aquí."</span>)
+<span class="kw">else</span>:
+    <span class="builtin">print</span>(<span class="str">"Aún no tienes edad para votar."</span>)</pre>
+          </div>
+
+          <div class="callout tip">
+            <div class="callout-label">Alternativa más limpia</div>
+            <p>Lo anterior también se puede escribir más corto combinando con <code>and</code>:</p>
+            <p style="font-family: 'JetBrains Mono', monospace; font-size: 13px; margin-top: 6px;">if edad &gt;= 18 and nacionalidad == "si":<br>&nbsp;&nbsp;&nbsp;&nbsp;print("Puedes votar")</p>
+          </div>
+
+          <div class="prose">
+            <h3>El operador ternario (forma corta)</h3>
+            <p>Para asignaciones simples basadas en una condición, Python tiene una forma compacta:</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">ternario.py</span>
+            </div>
+<pre>nota = <span class="num">3.5</span>
+
+<span class="comment"># Forma larga</span>
+<span class="kw">if</span> nota &gt;= <span class="num">3.0</span>:
+    estado = <span class="str">"Aprobado"</span>
+<span class="kw">else</span>:
+    estado = <span class="str">"Reprobado"</span>
+
+<span class="comment"># Forma corta (ternaria)</span>
+estado = <span class="str">"Aprobado"</span> <span class="kw">if</span> nota &gt;= <span class="num">3.0</span> <span class="kw">else</span> <span class="str">"Reprobado"</span>
+
+<span class="builtin">print</span>(estado)  <span class="comment"># → Aprobado</span></pre>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="page-nav">
+      <a href="01-fundamentos.html">
+        <span class="page-nav-label">← Anterior</span>
+        <span class="page-nav-title">Fundamentos</span>
+      </a>
+      <a href="03-ciclos.html" class="page-nav-next">
+        <span class="page-nav-label">Siguiente →</span>
+        <span class="page-nav-title">Ciclos</span>
+      </a>
+    </div>
+
+    <div class="footer">
+      <span>Curso Python · Grado 11° · v.2.0</span>
+      <span>🐍 Hecho para estudiantes</span>
+    </div>
+
+  </main>
+</div>
+
+<script src="assets/script.js"></script>
+</body>
+</html>

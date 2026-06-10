@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ciclos · Curso Python</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700;9..144,900&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<button class="burger" onclick="toggleSidebar()" aria-label="Menú">☰</button>
+
+<div class="layout">
+  <aside class="sidebar">
+    <a href="index.html" class="sidebar-brand">
+      <span class="sidebar-mark">π</span>
+      <span class="sidebar-brand-text">
+        <span class="sidebar-brand-title">Python</span>
+        <span class="sidebar-brand-sub">CURSO · 11°</span>
+      </span>
+    </a>
+
+    <div class="sidebar-section">Inicio</div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html"><span class="nav-num">00</span>Presentación</a></li>
+    </ul>
+
+    <div class="sidebar-section">Unidades</div>
+    <ul class="sidebar-nav">
+      <li><a href="01-fundamentos.html"><span class="nav-num">01</span>Fundamentos</a></li>
+      <li><a href="02-operadores-condicionales.html"><span class="nav-num">02</span>Lógica y decisiones</a></li>
+      <li><a href="03-ciclos.html"><span class="nav-num">03</span>Ciclos</a></li>
+      <li><a href="04-colecciones.html"><span class="nav-num">04</span>Colecciones</a></li>
+      <li><a href="05-funciones.html"><span class="nav-num">05</span>Funciones</a></li>
+      <li><a href="06-archivos-errores.html"><span class="nav-num">06</span>Archivos y errores</a></li>
+    </ul>
+
+    <div class="sidebar-section">Práctica</div>
+    <ul class="sidebar-nav">
+      <li><a href="07-ejercicios.html"><span class="nav-num">07</span>Ejercicios</a></li>
+      <li><a href="08-proyecto.html"><span class="nav-num">08</span>Proyecto final</a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      v.2.0 · 2026<br>
+      Hecho con 🐍 para 11°
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="page-header">
+      <div class="breadcrumb">
+        <a href="index.html">Curso</a>
+        <span class="breadcrumb-sep">/</span>
+        <span>Unidad 03</span>
+      </div>
+      <h1 class="page-title">Ciclos:<br>repetir <em>con sentido.</em></h1>
+      <p class="page-subtitle">Cómo hacer que un programa repita instrucciones sin escribirlas 100 veces. Aquí entran los ciclos for, while, y las herramientas para controlarlos.</p>
+      <div class="page-meta">
+        <div class="page-meta-item"><strong>3</strong> lecciones</div>
+        <div class="page-meta-item"><strong>9</strong> ejemplos prácticos</div>
+        <div class="page-meta-item"><strong>~45 min</strong> de lectura</div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- LECCIÓN 3.1 -->
+      <article class="lesson" id="for">
+        <header class="lesson-header">
+          <span class="lesson-num">LECCIÓN 3.1</span>
+          <h2 class="lesson-title">Ciclo for: repetir un número conocido de veces</h2>
+        </header>
+        <div class="lesson-body">
+          <div class="prose">
+            <h3>¿Por qué necesitamos ciclos?</h3>
+            <p>Imagina que tienes que mostrar la tabla del 7 del 1 al 10. Sin ciclos, escribirías:</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">sin_ciclo.py</span>
+            </div>
+<pre><span class="builtin">print</span>(<span class="num">7</span> * <span class="num">1</span>)
+<span class="builtin">print</span>(<span class="num">7</span> * <span class="num">2</span>)
+<span class="builtin">print</span>(<span class="num">7</span> * <span class="num">3</span>)
+<span class="comment"># ... y así 10 veces. Tedioso.</span></pre>
+          </div>
+
+          <div class="prose">
+            <p>Con un <strong>ciclo for</strong> escribes una sola vez la instrucción y le dices a Python "<em>hazlo 10 veces, cambiando un poco cada vez</em>":</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">con_ciclo.py</span>
+            </div>
+<pre><span class="kw">for</span> i <span class="kw">in</span> <span class="builtin">range</span>(<span class="num">1</span>, <span class="num">11</span>):
+    <span class="builtin">print</span>(<span class="str">f"7 × {i} = {7 * i}"</span>)</pre>
+          </div>
+
+          <div class="prose">
+            <h3>Anatomía del for</h3>
+            <p>Vamos a desarmar el ciclo pieza por pieza:</p>
+          </div>
+
+          <div class="diagram-wrap">
+            <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diag-for-title">
+              <title id="diag-for-title">Anatomía del ciclo for</title>
+              <g font-family="JetBrains Mono, monospace">
+                <!-- código -->
+                <rect x="20" y="40" width="600" height="60" rx="8" fill="#1C1B19"/>
+                <text x="50" y="78" font-size="22" fill="#FF8A65" font-weight="600">for</text>
+                <text x="100" y="78" font-size="22" fill="#F4EFE6">i</text>
+                <text x="135" y="78" font-size="22" fill="#FF8A65" font-weight="600">in</text>
+                <text x="180" y="78" font-size="22" fill="#7BBF9E">range</text>
+                <text x="260" y="78" font-size="22" fill="#F4EFE6">(</text>
+                <text x="280" y="78" font-size="22" fill="#C9B4F0">1</text>
+                <text x="300" y="78" font-size="22" fill="#F4EFE6">,</text>
+                <text x="320" y="78" font-size="22" fill="#C9B4F0">11</text>
+                <text x="350" y="78" font-size="22" fill="#F4EFE6">):</text>
+
+                <!-- etiquetas -->
+                <g font-family="Inter Tight, sans-serif">
+                  <!-- palabra clave -->
+                  <line x1="65" y1="100" x2="65" y2="125" stroke="#FF8A65" stroke-width="1"/>
+                  <text x="65" y="142" font-size="11" text-anchor="middle" fill="#D2451E" font-weight="600">palabra clave</text>
+
+                  <!-- variable -->
+                  <line x1="105" y1="100" x2="105" y2="170" stroke="#F4EFE6" stroke-width="1"/>
+                  <text x="105" y="187" font-size="11" text-anchor="middle" fill="#1A1A1A" font-weight="600">variable</text>
+                  <text x="105" y="202" font-size="10" text-anchor="middle" fill="#6B6359">(va cambiando)</text>
+
+                  <!-- in -->
+                  <line x1="148" y1="100" x2="148" y2="125" stroke="#FF8A65" stroke-width="1"/>
+                  <text x="148" y="142" font-size="11" text-anchor="middle" fill="#D2451E" font-weight="600">"en"</text>
+
+                  <!-- range -->
+                  <line x1="220" y1="100" x2="220" y2="170" stroke="#7BBF9E" stroke-width="1"/>
+                  <text x="220" y="187" font-size="11" text-anchor="middle" fill="#2D5A3D" font-weight="600">función range</text>
+                  <text x="220" y="202" font-size="10" text-anchor="middle" fill="#6B6359">genera números</text>
+
+                  <!-- inicio -->
+                  <line x1="290" y1="100" x2="290" y2="125" stroke="#C9B4F0" stroke-width="1"/>
+                  <text x="290" y="142" font-size="11" text-anchor="middle" fill="#8B4789" font-weight="600">inicio (incluido)</text>
+
+                  <!-- fin -->
+                  <line x1="330" y1="100" x2="330" y2="170" stroke="#C9B4F0" stroke-width="1"/>
+                  <text x="330" y="187" font-size="11" text-anchor="middle" fill="#8B4789" font-weight="600">fin (NO incluido)</text>
+                  <text x="330" y="202" font-size="10" text-anchor="middle" fill="#6B6359">va de 1 a 10</text>
+                </g>
+              </g>
+            </svg>
+            <div class="diagram-caption">Anatomía: cada parte del ciclo for explicada</div>
+          </div>
+
+          <div class="callout warn">
+            <div class="callout-label">¡El fin NO se incluye!</div>
+            <p><code>range(1, 11)</code> genera los números <strong>del 1 al 10</strong>, no del 1 al 11. Esto confunde a muchos al principio. La regla: el primer número se incluye, el segundo no.</p>
+          </div>
+
+          <div class="prose">
+            <h3>Las tres formas de usar range()</h3>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Forma</th><th>Genera</th><th>Ejemplo</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>range(n)</code></td><td>De 0 a n-1</td><td><code>range(5)</code> → 0, 1, 2, 3, 4</td></tr>
+                <tr><td><code>range(a, b)</code></td><td>De a a b-1</td><td><code>range(2, 7)</code> → 2, 3, 4, 5, 6</td></tr>
+                <tr><td><code>range(a, b, p)</code></td><td>De a a b-1 con paso p</td><td><code>range(0, 10, 2)</code> → 0, 2, 4, 6, 8</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout tip">
+            <div class="callout-label">Ir hacia atrás</div>
+            <p>Para iterar en orden descendente, usa un paso negativo: <code>range(10, 0, -1)</code> genera 10, 9, 8, 7, 6, 5, 4, 3, 2, 1.</p>
+          </div>
+
+          <div class="prose">
+            <h3>Recorrer una cadena de texto</h3>
+            <p>El <code>for</code> no solo funciona con <code>range()</code>. También sirve para recorrer letra por letra una palabra:</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">letra_por_letra.py</span>
+            </div>
+<pre>palabra = <span class="str">"PYTHON"</span>
+
+<span class="kw">for</span> letra <span class="kw">in</span> palabra:
+    <span class="builtin">print</span>(letra)
+
+<span class="comment"># Salida:</span>
+<span class="comment"># P</span>
+<span class="comment"># Y</span>
+<span class="comment"># T</span>
+<span class="comment"># H</span>
+<span class="comment"># O</span>
+<span class="comment"># N</span></pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- LECCIÓN 3.2 -->
+      <article class="lesson" id="while">
+        <header class="lesson-header">
+          <span class="lesson-num">LECCIÓN 3.2</span>
+          <h2 class="lesson-title">Ciclo while: repetir mientras se cumpla una condición</h2>
+        </header>
+        <div class="lesson-body">
+          <div class="prose">
+            <h3>Cuando no sabes cuántas veces vas a repetir</h3>
+            <p>El <code>for</code> es perfecto cuando sabes <strong>de antemano</strong> cuántas vueltas darás. Pero a veces no sabes: depende de lo que haga el usuario o de un cálculo que cambia. Ahí entra <code>while</code>.</p>
+            <p>La idea de <code>while</code> es simple: <em>"mientras se cumpla esta condición, sigue repitiendo"</em>.</p>
+          </div>
+
+          <div class="two-col">
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-dots"><span></span><span></span><span></span></div>
+                <span class="code-filename">while_simple.py</span>
+              </div>
+<pre>contador = <span class="num">1</span>
+
+<span class="kw">while</span> contador &lt;= <span class="num">5</span>:
+    <span class="builtin">print</span>(<span class="str">f"Vuelta {contador}"</span>)
+    contador = contador + <span class="num">1</span>
+
+<span class="builtin">print</span>(<span class="str">"Ciclo terminado"</span>)</pre>
+            </div>
+
+            <div class="diagram-wrap">
+              <svg viewBox="0 0 280 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diag-while-title">
+                <title id="diag-while-title">Diagrama de flujo: ciclo while</title>
+                <g font-family="JetBrains Mono, monospace">
+                  <!-- inicio -->
+                  <ellipse cx="140" cy="25" rx="50" ry="16" fill="#1A1A1A"/>
+                  <text x="140" y="30" text-anchor="middle" fill="#F4EFE6" font-size="11">inicio</text>
+
+                  <path d="M 140 41 L 140 60" stroke="#1A1A1A" stroke-width="2" marker-end="url(#wa1)"/>
+
+                  <!-- decisión -->
+                  <polygon points="140,68 215,118 140,168 65,118" fill="#FBF8F2" stroke="#D2451E" stroke-width="2"/>
+                  <text x="140" y="115" text-anchor="middle" font-size="10" fill="#1A1A1A">contador</text>
+                  <text x="140" y="130" text-anchor="middle" font-size="10" fill="#1A1A1A">≤ 5?</text>
+
+                  <!-- True: hacia el cuerpo -->
+                  <path d="M 215 118 L 245 118 L 245 200 L 195 200" stroke="#2D5A3D" stroke-width="2" fill="none" marker-end="url(#wa2)"/>
+                  <text x="252" y="140" font-size="10" fill="#2D5A3D" font-weight="600">sí</text>
+
+                  <!-- Cuerpo del ciclo -->
+                  <rect x="105" y="187" width="100" height="32" rx="6" fill="#2D5A3D"/>
+                  <text x="155" y="207" text-anchor="middle" fill="#F4EFE6" font-size="11">print + 1</text>
+
+                  <!-- Vuelve arriba -->
+                  <path d="M 105 200 L 30 200 L 30 118 L 65 118" stroke="#1A1A1A" stroke-width="2" fill="none" stroke-dasharray="4,3" marker-end="url(#wa3)"/>
+
+                  <!-- False: salida -->
+                  <path d="M 140 168 L 140 250" stroke="#D2451E" stroke-width="2" marker-end="url(#wa4)"/>
+                  <text x="153" y="200" font-size="10" fill="#D2451E" font-weight="600">no</text>
+
+                  <!-- fin -->
+                  <ellipse cx="140" cy="270" rx="50" ry="16" fill="#1A1A1A"/>
+                  <text x="140" y="275" text-anchor="middle" fill="#F4EFE6" font-size="11">fin</text>
+
+                  <defs>
+                    <marker id="wa1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1A1A1A"/>
+                    </marker>
+                    <marker id="wa2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2D5A3D"/>
+                    </marker>
+                    <marker id="wa3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1A1A1A"/>
+                    </marker>
+                    <marker id="wa4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 0 L 10 5 L 0 10 z" fill="#D2451E"/>
+                    </marker>
+                  </defs>
+                </g>
+              </svg>
+              <div class="diagram-caption">Flujo del ciclo while: revisa, ejecuta, vuelve</div>
+            </div>
+          </div>
+
+          <div class="callout warn">
+            <div class="callout-label">¡Cuidado con el ciclo infinito!</div>
+            <p>Si <strong>olvidas modificar la variable de control</strong> dentro del while, el programa se quedará repitiendo para siempre. En el ejemplo, si no escribes <code>contador = contador + 1</code>, el contador siempre será 1 y el ciclo nunca acabará. Si te pasa, presiona <code>Ctrl + C</code> para detenerlo.</p>
+          </div>
+
+          <div class="prose">
+            <h3>Traza paso a paso</h3>
+            <p>Para entender cómo funciona internamente, sigamos lo que pasa con un contador del 1 al 3:</p>
+          </div>
+
+          <div class="diagram-wrap">
+            <svg viewBox="0 0 660 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diag-trace-title">
+              <title id="diag-trace-title">Traza del while paso a paso</title>
+              <g font-family="JetBrains Mono, monospace">
+                <!-- Paso 1 -->
+                <g transform="translate(20,30)">
+                  <rect width="120" height="140" rx="10" fill="#FBF8F2" stroke="#D9D0BE"/>
+                  <text x="60" y="22" text-anchor="middle" font-size="10" fill="#6B6359" letter-spacing="0.1em">PASO 1</text>
+                  <text x="60" y="60" text-anchor="middle" font-size="14" fill="#2E4F8C">contador = 1</text>
+                  <text x="60" y="85" text-anchor="middle" font-size="11" fill="#2D5A3D">1 ≤ 5 ✓</text>
+                  <text x="60" y="110" text-anchor="middle" font-size="11">"Vuelta 1"</text>
+                  <text x="60" y="128" text-anchor="middle" font-size="11" fill="#D2451E">contador → 2</text>
+                </g>
+                <path d="M 142 100 L 158 100" stroke="#1A1A1A" stroke-width="2" marker-end="url(#tra1)"/>
+
+                <!-- Paso 2 -->
+                <g transform="translate(160,30)">
+                  <rect width="120" height="140" rx="10" fill="#FBF8F2" stroke="#D9D0BE"/>
+                  <text x="60" y="22" text-anchor="middle" font-size="10" fill="#6B6359" letter-spacing="0.1em">PASO 2</text>
+                  <text x="60" y="60" text-anchor="middle" font-size="14" fill="#2E4F8C">contador = 2</text>
+                  <text x="60" y="85" text-anchor="middle" font-size="11" fill="#2D5A3D">2 ≤ 5 ✓</text>
+                  <text x="60" y="110" text-anchor="middle" font-size="11">"Vuelta 2"</text>
+                  <text x="60" y="128" text-anchor="middle" font-size="11" fill="#D2451E">contador → 3</text>
+                </g>
+                <path d="M 282 100 L 298 100" stroke="#1A1A1A" stroke-width="2" marker-end="url(#tra1)"/>
+
+                <!-- Paso 3 -->
+                <g transform="translate(300,30)">
+                  <rect width="120" height="140" rx="10" fill="#FBF8F2" stroke="#D9D0BE"/>
+                  <text x="60" y="22" text-anchor="middle" font-size="10" fill="#6B6359" letter-spacing="0.1em">PASO 3</text>
+                  <text x="60" y="60" text-anchor="middle" font-size="14" fill="#2E4F8C">contador = 3</text>
+                  <text x="60" y="85" text-anchor="middle" font-size="11" fill="#2D5A3D">3 ≤ 5 ✓</text>
+                  <text x="60" y="110" text-anchor="middle" font-size="11">"Vuelta 3"</text>
+                  <text x="60" y="128" text-anchor="middle" font-size="11" fill="#D2451E">contador → 4</text>
+                </g>
+                <path d="M 422 100 L 438 100" stroke="#1A1A1A" stroke-width="2" stroke-dasharray="3,3"/>
+                <text x="450" y="105" font-size="12" fill="#6B6359">...</text>
+
+                <!-- Paso final -->
+                <g transform="translate(480,30)">
+                  <rect width="140" height="140" rx="10" fill="#1A1A1A"/>
+                  <text x="70" y="22" text-anchor="middle" font-size="10" fill="#E8B84A" letter-spacing="0.1em">PASO FINAL</text>
+                  <text x="70" y="60" text-anchor="middle" font-size="14" fill="#F4EFE6">contador = 6</text>
+                  <text x="70" y="85" text-anchor="middle" font-size="11" fill="#FF8A65">6 ≤ 5 ✗</text>
+                  <text x="70" y="115" text-anchor="middle" font-size="11" fill="#7BBF9E">SALE DEL</text>
+                  <text x="70" y="130" text-anchor="middle" font-size="11" fill="#7BBF9E">CICLO</text>
+                </g>
+
+                <defs>
+                  <marker id="tra1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#1A1A1A"/>
+                  </marker>
+                </defs>
+              </g>
+            </svg>
+            <div class="diagram-caption">Traza: cómo cambia el contador en cada iteración</div>
+          </div>
+
+          <div class="prose">
+            <h3>Ejemplo práctico: validar contraseña</h3>
+            <p>El while es ideal para casos donde no sabes cuántos intentos hará el usuario:</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">password.py</span>
+            </div>
+<pre>contraseña_correcta = <span class="str">"python123"</span>
+intento = <span class="str">""</span>
+
+<span class="kw">while</span> intento != contraseña_correcta:
+    intento = <span class="builtin">input</span>(<span class="str">"Contraseña: "</span>)
+    <span class="kw">if</span> intento != contraseña_correcta:
+        <span class="builtin">print</span>(<span class="str">"Incorrecta, intenta de nuevo."</span>)
+
+<span class="builtin">print</span>(<span class="str">"✓ Acceso concedido"</span>)</pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- LECCIÓN 3.3 -->
+      <article class="lesson" id="control-ciclos">
+        <header class="lesson-header">
+          <span class="lesson-num">LECCIÓN 3.3</span>
+          <h2 class="lesson-title">Controlar los ciclos: break y continue</h2>
+        </header>
+        <div class="lesson-body">
+          <div class="prose">
+            <p>Dentro de un ciclo, a veces quieres <strong>salir antes de tiempo</strong> o <strong>saltarte una vuelta</strong>. Para eso existen dos palabras especiales:</p>
+          </div>
+
+          <div class="two-col">
+            <div class="concept">
+              <div class="concept-label">break</div>
+              <h3 class="concept-title">Romper el ciclo</h3>
+              <div class="prose">
+                <p><code>break</code> hace que el programa <strong>salga inmediatamente</strong> del ciclo, sin importar si la condición sigue siendo verdadera. Útil cuando ya encontraste lo que buscabas.</p>
+              </div>
+            </div>
+            <div class="concept">
+              <div class="concept-label">continue</div>
+              <h3 class="concept-title">Saltar a la siguiente vuelta</h3>
+              <div class="prose">
+                <p><code>continue</code> hace que el programa <strong>ignore el resto del cuerpo</strong> del ciclo y pase directamente a la siguiente iteración.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">break_continue.py</span>
+            </div>
+<pre><span class="comment"># break: salir cuando encuentre un número específico</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="builtin">range</span>(<span class="num">1</span>, <span class="num">11</span>):
+    <span class="kw">if</span> i == <span class="num">7</span>:
+        <span class="builtin">print</span>(<span class="str">"¡Encontré el 7!"</span>)
+        <span class="kw">break</span>
+    <span class="builtin">print</span>(i)
+
+<span class="comment"># continue: saltarse los pares, mostrar solo impares</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="builtin">range</span>(<span class="num">1</span>, <span class="num">11</span>):
+    <span class="kw">if</span> i % <span class="num">2</span> == <span class="num">0</span>:
+        <span class="kw">continue</span>
+    <span class="builtin">print</span>(i)   <span class="comment"># → 1, 3, 5, 7, 9</span></pre>
+          </div>
+
+          <div class="prose">
+            <h3>Ciclos anidados</h3>
+            <p>Un ciclo puede contener otro dentro. Esto se usa mucho para <strong>tablas, matrices y patrones</strong>. Mira cómo dibujar un cuadrado de asteriscos:</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">cuadrado.py</span>
+            </div>
+<pre><span class="kw">for</span> fila <span class="kw">in</span> <span class="builtin">range</span>(<span class="num">5</span>):
+    <span class="kw">for</span> columna <span class="kw">in</span> <span class="builtin">range</span>(<span class="num">5</span>):
+        <span class="builtin">print</span>(<span class="str">"*"</span>, end=<span class="str">" "</span>)
+    <span class="builtin">print</span>()  <span class="comment"># salto de línea al terminar la fila</span>
+
+<span class="comment"># Salida:</span>
+<span class="comment"># * * * * *</span>
+<span class="comment"># * * * * *</span>
+<span class="comment"># * * * * *</span>
+<span class="comment"># * * * * *</span>
+<span class="comment"># * * * * *</span></pre>
+          </div>
+
+          <div class="callout tip">
+            <div class="callout-label">El truco de end=" "</div>
+            <p>Por defecto, <code>print()</code> agrega un salto de línea al final. Con <code>end=" "</code> le dices que en lugar de saltar, ponga un <strong>espacio</strong>. Así puedes imprimir varios elementos en la misma línea.</p>
+          </div>
+
+          <div class="prose">
+            <h3>Ejemplo: suma acumulada con while</h3>
+            <p>Un programa que suma números hasta que el usuario quiera detenerse:</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">suma_acumulada.py</span>
+            </div>
+<pre>suma = <span class="num">0</span>
+seguir = <span class="str">"si"</span>
+
+<span class="kw">while</span> seguir.<span class="fn">lower</span>() == <span class="str">"si"</span>:
+    numero = <span class="builtin">float</span>(<span class="builtin">input</span>(<span class="str">"Ingresa un número: "</span>))
+    suma += numero       <span class="comment"># equivale a: suma = suma + numero</span>
+    seguir = <span class="builtin">input</span>(<span class="str">"¿Sigues? (si/no): "</span>)
+
+<span class="builtin">print</span>(<span class="str">f"\nSuma total: {suma}"</span>)</pre>
+          </div>
+
+          <div class="callout note">
+            <div class="callout-label">Operadores compuestos</div>
+            <p>Python tiene formas cortas muy útiles para modificar variables:</p>
+            <p style="font-family: 'JetBrains Mono', monospace; font-size: 13px; margin-top: 6px;">x += 1   →   x = x + 1<br>x -= 5   →   x = x - 5<br>x *= 2   →   x = x * 2<br>x /= 4   →   x = x / 4</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="page-nav">
+      <a href="02-operadores-condicionales.html">
+        <span class="page-nav-label">← Anterior</span>
+        <span class="page-nav-title">Lógica y decisiones</span>
+      </a>
+      <a href="04-colecciones.html" class="page-nav-next">
+        <span class="page-nav-label">Siguiente →</span>
+        <span class="page-nav-title">Colecciones</span>
+      </a>
+    </div>
+
+    <div class="footer">
+      <span>Curso Python · Grado 11° · v.2.0</span>
+      <span>🐍 Hecho para estudiantes</span>
+    </div>
+
+  </main>
+</div>
+
+<script src="assets/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archivos y errores · Curso Python</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700;9..144,900&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<button class="burger" onclick="toggleSidebar()" aria-label="Menú">☰</button>
+
+<div class="layout">
+  <aside class="sidebar">
+    <a href="index.html" class="sidebar-brand">
+      <span class="sidebar-mark">π</span>
+      <span class="sidebar-brand-text">
+        <span class="sidebar-brand-title">Python</span>
+        <span class="sidebar-brand-sub">CURSO · 11°</span>
+      </span>
+    </a>
+
+    <div class="sidebar-section">Inicio</div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html"><span class="nav-num">00</span>Presentación</a></li>
+    </ul>
+
+    <div class="sidebar-section">Unidades</div>
+    <ul class="sidebar-nav">
+      <li><a href="01-fundamentos.html"><span class="nav-num">01</span>Fundamentos</a></li>
+      <li><a href="02-operadores-condicionales.html"><span class="nav-num">02</span>Lógica y decisiones</a></li>
+      <li><a href="03-ciclos.html"><span class="nav-num">03</span>Ciclos</a></li>
+      <li><a href="04-colecciones.html"><span class="nav-num">04</span>Colecciones</a></li>
+      <li><a href="05-funciones.html"><span class="nav-num">05</span>Funciones</a></li>
+      <li><a href="06-archivos-errores.html"><span class="nav-num">06</span>Archivos y errores</a></li>
+    </ul>
+
+    <div class="sidebar-section">Práctica</div>
+    <ul class="sidebar-nav">
+      <li><a href="07-ejercicios.html"><span class="nav-num">07</span>Ejercicios</a></li>
+      <li><a href="08-proyecto.html"><span class="nav-num">08</span>Proyecto final</a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      v.2.0 · 2026<br>
+      Hecho con 🐍 para 11°
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="page-header">
+      <div class="breadcrumb">
+        <a href="index.html">Curso</a>
+        <span class="breadcrumb-sep">/</span>
+        <span>Unidad 06</span>
+      </div>
+      <h1 class="page-title">Archivos y<br><em>errores.</em></h1>
+      <p class="page-subtitle">Cómo guardar datos en archivos para que no se pierdan al cerrar el programa, y cómo manejar los errores que ocurren cuando algo sale mal.</p>
+      <div class="page-meta">
+        <div class="page-meta-item"><strong>3</strong> lecciones</div>
+        <div class="page-meta-item"><strong>9</strong> ejemplos prácticos</div>
+        <div class="page-meta-item"><strong>~40 min</strong> de lectura</div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- LECCIÓN 6.1 -->
+      <article class="lesson" id="archivos">
+        <header class="lesson-header">
+          <span class="lesson-num">LECCIÓN 6.1</span>
+          <h2 class="lesson-title">Leer y escribir archivos</h2>
+        </header>
+        <div class="lesson-body">
+          <div class="prose">
+            <h3>El problema de la memoria temporal</h3>
+            <p>Hasta ahora, todos los datos que guardas en variables <strong>desaparecen</strong> cuando el programa termina. Si haces un sistema de notas y lo cierras, todo lo que ingresaste se borra.</p>
+            <p>Para que la información <strong>persista</strong>, hay que guardarla en un archivo en el disco duro. Python tiene una función incorporada llamada <code>open()</code> que hace justo eso.</p>
+          </div>
+
+          <div class="diagram-wrap">
+            <svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diag-files-title">
+              <title id="diag-files-title">Flujo: programa lee y escribe en un archivo</title>
+              <g font-family="JetBrains Mono, monospace">
+                <!-- Programa -->
+                <rect x="20" y="60" width="160" height="80" rx="10" fill="#1A1A1A"/>
+                <text x="100" y="95" text-anchor="middle" font-size="13" fill="#E8B84A">programa.py</text>
+                <text x="100" y="118" text-anchor="middle" font-size="11" fill="#F4EFE6" opacity="0.7">memoria</text>
+                <text x="100" y="132" text-anchor="middle" font-size="11" fill="#F4EFE6" opacity="0.7">temporal</text>
+
+                <!-- Escribir -->
+                <path d="M 185 85 L 380 85" stroke="#D2451E" stroke-width="2" marker-end="url(#flA1)"/>
+                <text x="285" y="75" text-anchor="middle" font-size="11" fill="#D2451E" font-weight="600">write() — guardar</text>
+
+                <!-- Leer -->
+                <path d="M 380 120 L 185 120" stroke="#2D5A3D" stroke-width="2" marker-end="url(#flA2)"/>
+                <text x="285" y="140" text-anchor="middle" font-size="11" fill="#2D5A3D" font-weight="600">read() — recuperar</text>
+
+                <!-- Archivo (icono) -->
+                <rect x="390" y="55" width="100" height="100" rx="6" fill="#FBF8F2" stroke="#1A1A1A" stroke-width="2"/>
+                <path d="M 470 55 L 470 75 L 490 75" fill="none" stroke="#1A1A1A" stroke-width="2"/>
+                <text x="440" y="100" text-anchor="middle" font-size="11" fill="#6B6359">notas.txt</text>
+                <line x1="405" y1="115" x2="475" y2="115" stroke="#D9D0BE" stroke-width="1"/>
+                <line x1="405" y1="125" x2="475" y2="125" stroke="#D9D0BE" stroke-width="1"/>
+                <line x1="405" y1="135" x2="455" y2="135" stroke="#D9D0BE" stroke-width="1"/>
+                <text x="440" y="180" text-anchor="middle" font-size="10" fill="#6B6359">disco duro · permanente</text>
+
+                <defs>
+                  <marker id="flA1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#D2451E"/>
+                  </marker>
+                  <marker id="flA2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#2D5A3D"/>
+                  </marker>
+                </defs>
+              </g>
+            </svg>
+            <div class="diagram-caption">Los archivos sobreviven al cierre del programa</div>
+          </div>
+
+          <div class="prose">
+            <h3>Modos de apertura</h3>
+            <p>Al abrir un archivo le dices a Python qué quieres hacer con él. Los modos más usados son:</p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Modo</th><th>Nombre</th><th>¿Qué hace?</th><th>¿Si el archivo no existe?</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>"r"</code></td><td>read</td><td>Leer (solo)</td><td>Error</td></tr>
+                <tr><td><code>"w"</code></td><td>write</td><td>Escribir desde cero (BORRA lo anterior)</td><td>Lo crea</td></tr>
+                <tr><td><code>"a"</code></td><td>append</td><td>Añadir al final sin borrar lo existente</td><td>Lo crea</td></tr>
+                <tr><td><code>"r+"</code></td><td>read+write</td><td>Leer y escribir</td><td>Error</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout warn">
+            <div class="callout-label">¡Ojo con el modo "w"!</div>
+            <p>Si abres un archivo en modo <code>"w"</code> y ya existe, Python <strong>borra todo su contenido</strong> antes de empezar a escribir. Si lo que quieres es agregar sin perder lo que ya hay, usa <code>"a"</code> (append).</p>
+          </div>
+
+          <div class="prose">
+            <h3>Escribir en un archivo</h3>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">escribir.py</span>
+            </div>
+<pre><span class="comment"># Crear y escribir en un archivo</span>
+<span class="kw">with</span> <span class="builtin">open</span>(<span class="str">"notas.txt"</span>, <span class="str">"w"</span>, encoding=<span class="str">"utf-8"</span>) <span class="kw">as</span> archivo:
+    archivo.<span class="fn">write</span>(<span class="str">"Ana: 4.5\n"</span>)
+    archivo.<span class="fn">write</span>(<span class="str">"Carlos: 3.8\n"</span>)
+    archivo.<span class="fn">write</span>(<span class="str">"Diana: 4.2\n"</span>)
+
+<span class="builtin">print</span>(<span class="str">"Archivo creado ✓"</span>)</pre>
+          </div>
+
+          <div class="callout tip">
+            <div class="callout-label">¿Por qué usar "with"?</div>
+            <p>La instrucción <code>with open(...) as ...</code> es la forma <strong>moderna y segura</strong> de trabajar con archivos. Python se encarga de cerrarlo automáticamente al terminar, incluso si ocurre un error. Sin <code>with</code>, tendrías que llamar manualmente a <code>archivo.close()</code>.</p>
+          </div>
+
+          <div class="prose">
+            <h3>Leer un archivo</h3>
+            <p>Hay tres formas comunes de leer, según lo que necesites hacer:</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">leer.py</span>
+            </div>
+<pre><span class="comment"># Forma 1: leer TODO de una vez</span>
+<span class="kw">with</span> <span class="builtin">open</span>(<span class="str">"notas.txt"</span>, <span class="str">"r"</span>, encoding=<span class="str">"utf-8"</span>) <span class="kw">as</span> archivo:
+    contenido = archivo.<span class="fn">read</span>()
+    <span class="builtin">print</span>(contenido)
+
+<span class="comment"># Forma 2: leer línea por línea (recomendado para archivos grandes)</span>
+<span class="kw">with</span> <span class="builtin">open</span>(<span class="str">"notas.txt"</span>, <span class="str">"r"</span>, encoding=<span class="str">"utf-8"</span>) <span class="kw">as</span> archivo:
+    <span class="kw">for</span> linea <span class="kw">in</span> archivo:
+        <span class="builtin">print</span>(linea.<span class="fn">strip</span>())   <span class="comment"># strip() quita saltos de línea extra</span>
+
+<span class="comment"># Forma 3: obtener todas las líneas como lista</span>
+<span class="kw">with</span> <span class="builtin">open</span>(<span class="str">"notas.txt"</span>, <span class="str">"r"</span>, encoding=<span class="str">"utf-8"</span>) <span class="kw">as</span> archivo:
+    lineas = archivo.<span class="fn">readlines</span>()
+    <span class="builtin">print</span>(<span class="builtin">len</span>(lineas), <span class="str">"líneas"</span>)</pre>
+          </div>
+
+          <div class="prose">
+            <h3>Agregar contenido sin borrar (modo append)</h3>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">append.py</span>
+            </div>
+<pre><span class="comment"># Agrega líneas sin perder las anteriores</span>
+nuevos = [<span class="str">"Eduardo: 3.9"</span>, <span class="str">"Fernanda: 4.7"</span>]
+
+<span class="kw">with</span> <span class="builtin">open</span>(<span class="str">"notas.txt"</span>, <span class="str">"a"</span>, encoding=<span class="str">"utf-8"</span>) <span class="kw">as</span> archivo:
+    <span class="kw">for</span> estudiante <span class="kw">in</span> nuevos:
+        archivo.<span class="fn">write</span>(estudiante + <span class="str">"\n"</span>)
+
+<span class="builtin">print</span>(<span class="str">"Estudiantes agregados ✓"</span>)</pre>
+          </div>
+
+          <div class="callout note">
+            <div class="callout-label">encoding="utf-8"</div>
+            <p>Especificar <code>encoding="utf-8"</code> es importante en español: garantiza que las <strong>tildes y la ñ</strong> se guarden y lean correctamente. Sin esto, podrías ver basura como <code>P√°ez</code> en lugar de <code>Páez</code>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- LECCIÓN 6.2 -->
+      <article class="lesson" id="excepciones">
+        <header class="lesson-header">
+          <span class="lesson-num">LECCIÓN 6.2</span>
+          <h2 class="lesson-title">Manejo de errores con try / except</h2>
+        </header>
+        <div class="lesson-body">
+          <div class="prose">
+            <h3>Cuando algo sale mal</h3>
+            <p>Hay errores que <strong>no son culpa tuya</strong>: el usuario escribe letras donde se pide un número, intenta dividir por cero, o el archivo que buscas no existe. Sin precauciones, tu programa se cae con un mensaje rojo intimidante.</p>
+            <p>La buena noticia: Python tiene un sistema para <strong>capturar</strong> esos errores y reaccionar con elegancia.</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">sin_proteccion.py</span>
+            </div>
+<pre><span class="comment"># ❌ Sin protección: si el usuario escribe "hola", el programa muere</span>
+edad = <span class="builtin">int</span>(<span class="builtin">input</span>(<span class="str">"Tu edad: "</span>))
+<span class="builtin">print</span>(<span class="str">f"Tienes {edad} años"</span>)
+
+<span class="comment"># ValueError: invalid literal for int() with base 10: 'hola'</span></pre>
+          </div>
+
+          <div class="prose">
+            <p>La solución es envolver el código riesgoso en un bloque <code>try / except</code>:</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">con_proteccion.py</span>
+            </div>
+<pre><span class="kw">try</span>:
+    edad = <span class="builtin">int</span>(<span class="builtin">input</span>(<span class="str">"Tu edad: "</span>))
+    <span class="builtin">print</span>(<span class="str">f"Tienes {edad} años"</span>)
+<span class="kw">except</span> <span class="builtin">ValueError</span>:
+    <span class="builtin">print</span>(<span class="str">"⚠ Debes escribir un número entero."</span>)</pre>
+          </div>
+
+          <div class="diagram-wrap">
+            <svg viewBox="0 0 560 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diag-try-title">
+              <title id="diag-try-title">Flujo de try / except</title>
+              <g font-family="JetBrains Mono, monospace">
+                <!-- try -->
+                <rect x="180" y="20" width="200" height="60" rx="10" fill="#1A1A1A"/>
+                <text x="280" y="45" text-anchor="middle" font-size="11" fill="#E8B84A" letter-spacing="0.1em">try</text>
+                <text x="280" y="65" text-anchor="middle" font-size="12" fill="#F4EFE6">código que podría fallar</text>
+
+                <!-- Decisión -->
+                <polygon points="280,100 360,140 280,180 200,140" fill="#FBF8F2" stroke="#D2451E" stroke-width="2"/>
+                <text x="280" y="138" text-anchor="middle" font-size="11" fill="#1A1A1A">¿Hubo</text>
+                <text x="280" y="152" text-anchor="middle" font-size="11" fill="#1A1A1A">error?</text>
+
+                <path d="M 280 80 L 280 100" stroke="#1A1A1A" stroke-width="2" marker-end="url(#tryA1)"/>
+
+                <!-- Sí -->
+                <path d="M 360 140 L 440 140" stroke="#D2451E" stroke-width="2" marker-end="url(#tryA2)"/>
+                <text x="400" y="130" text-anchor="middle" font-size="10" fill="#D2451E" font-weight="600">sí</text>
+                <rect x="440" y="120" width="100" height="40" rx="6" fill="#D2451E"/>
+                <text x="490" y="135" text-anchor="middle" fill="#F4EFE6" font-size="10">except:</text>
+                <text x="490" y="150" text-anchor="middle" fill="#F4EFE6" font-size="10">manejar error</text>
+
+                <!-- No -->
+                <path d="M 200 140 L 120 140" stroke="#2D5A3D" stroke-width="2" marker-end="url(#tryA3)"/>
+                <text x="160" y="130" text-anchor="middle" font-size="10" fill="#2D5A3D" font-weight="600">no</text>
+                <rect x="20" y="120" width="100" height="40" rx="6" fill="#2D5A3D"/>
+                <text x="70" y="135" text-anchor="middle" fill="#F4EFE6" font-size="10">todo bien</text>
+                <text x="70" y="150" text-anchor="middle" fill="#F4EFE6" font-size="10">continúa</text>
+
+                <!-- Convergencia -->
+                <path d="M 70 160 L 70 210 L 280 210" stroke="#1A1A1A" stroke-width="2" fill="none"/>
+                <path d="M 490 160 L 490 210 L 280 210" stroke="#1A1A1A" stroke-width="2" fill="none"/>
+                <ellipse cx="280" cy="225" rx="60" ry="14" fill="#1A1A1A"/>
+                <text x="280" y="230" text-anchor="middle" fill="#F4EFE6" font-size="11">continuar</text>
+
+                <defs>
+                  <marker id="tryA1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1A1A1A"/></marker>
+                  <marker id="tryA2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#D2451E"/></marker>
+                  <marker id="tryA3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2D5A3D"/></marker>
+                </defs>
+              </g>
+            </svg>
+            <div class="diagram-caption">try ejecuta · si falla, salta al except · si todo va bien, lo ignora</div>
+          </div>
+
+          <div class="prose">
+            <h3>Tipos de errores más comunes</h3>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Error</th><th>Cuándo ocurre</th><th>Ejemplo</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>ValueError</code></td><td>Conversión de tipo imposible</td><td><code>int("hola")</code></td></tr>
+                <tr><td><code>ZeroDivisionError</code></td><td>División por cero</td><td><code>10 / 0</code></td></tr>
+                <tr><td><code>FileNotFoundError</code></td><td>Archivo no existe</td><td><code>open("xx.txt")</code></td></tr>
+                <tr><td><code>IndexError</code></td><td>Índice fuera de rango</td><td><code>lista[100]</code></td></tr>
+                <tr><td><code>KeyError</code></td><td>Clave no existe en dict</td><td><code>dic["x"]</code></td></tr>
+                <tr><td><code>TypeError</code></td><td>Operación con tipos incompatibles</td><td><code>"3" + 5</code></td></tr>
+                <tr><td><code>NameError</code></td><td>Variable no definida</td><td>usar <code>x</code> sin crearla</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="prose">
+            <h3>Capturar varios errores distintos</h3>
+            <p>Puedes tener <strong>varios except</strong> para responder de manera diferente según el error:</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">multiples_except.py</span>
+            </div>
+<pre><span class="kw">try</span>:
+    a = <span class="builtin">float</span>(<span class="builtin">input</span>(<span class="str">"Numerador: "</span>))
+    b = <span class="builtin">float</span>(<span class="builtin">input</span>(<span class="str">"Denominador: "</span>))
+    resultado = a / b
+    <span class="builtin">print</span>(<span class="str">f"Resultado: {resultado}"</span>)
+
+<span class="kw">except</span> <span class="builtin">ValueError</span>:
+    <span class="builtin">print</span>(<span class="str">"⚠ Debes escribir números válidos."</span>)
+
+<span class="kw">except</span> <span class="builtin">ZeroDivisionError</span>:
+    <span class="builtin">print</span>(<span class="str">"⚠ No se puede dividir por cero."</span>)
+
+<span class="kw">except</span> <span class="builtin">Exception</span> <span class="kw">as</span> e:
+    <span class="builtin">print</span>(<span class="str">f"⚠ Ocurrió un error inesperado: {e}"</span>)</pre>
+          </div>
+
+          <div class="callout tip">
+            <div class="callout-label">El except genérico al final</div>
+            <p>Es buena práctica poner un <code>except Exception as e</code> al final, como "red de seguridad" para errores que no anticipaste. La variable <code>e</code> contiene el mensaje del error, útil para diagnosticar.</p>
+          </div>
+
+          <div class="prose">
+            <h3>else y finally</h3>
+            <p>El bloque <code>try / except</code> tiene dos partes opcionales adicionales:</p>
+            <ul>
+              <li><code>else</code>: se ejecuta <strong>si NO hubo errores</strong>.</li>
+              <li><code>finally</code>: se ejecuta <strong>siempre</strong>, haya o no haya errores. Ideal para "limpieza".</li>
+            </ul>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">try_completo.py</span>
+            </div>
+<pre><span class="kw">try</span>:
+    numero = <span class="builtin">int</span>(<span class="builtin">input</span>(<span class="str">"Ingresa un número: "</span>))
+<span class="kw">except</span> <span class="builtin">ValueError</span>:
+    <span class="builtin">print</span>(<span class="str">"No es un número válido"</span>)
+<span class="kw">else</span>:
+    <span class="builtin">print</span>(<span class="str">f"Perfecto, ingresaste {numero}"</span>)
+<span class="kw">finally</span>:
+    <span class="builtin">print</span>(<span class="str">"Operación finalizada"</span>)</pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- LECCIÓN 6.3 -->
+      <article class="lesson" id="archivo-error-juntos">
+        <header class="lesson-header">
+          <span class="lesson-num">LECCIÓN 6.3</span>
+          <h2 class="lesson-title">Archivos + errores: un sistema robusto</h2>
+        </header>
+        <div class="lesson-body">
+          <div class="prose">
+            <h3>Combinando todo lo aprendido</h3>
+            <p>El uso real de los archivos casi siempre involucra manejo de errores: el archivo puede no existir, podría no tener permisos, o el contenido podría estar mal formateado.</p>
+            <p>Vamos a hacer un mini-sistema que <strong>lee notas de un archivo, calcula el promedio y maneja los posibles fallos</strong>:</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">leer_notas_seguro.py</span>
+            </div>
+<pre><span class="kw">def</span> <span class="fn">leer_notas</span>(nombre_archivo):
+    <span class="str">"""Lee notas (una por línea) y devuelve la lista de floats."""</span>
+    notas = []
+    <span class="kw">try</span>:
+        <span class="kw">with</span> <span class="builtin">open</span>(nombre_archivo, <span class="str">"r"</span>, encoding=<span class="str">"utf-8"</span>) <span class="kw">as</span> f:
+            <span class="kw">for</span> linea <span class="kw">in</span> f:
+                linea = linea.<span class="fn">strip</span>()
+                <span class="kw">if</span> linea:                  <span class="comment"># ignora líneas vacías</span>
+                    <span class="kw">try</span>:
+                        notas.<span class="fn">append</span>(<span class="builtin">float</span>(linea))
+                    <span class="kw">except</span> <span class="builtin">ValueError</span>:
+                        <span class="builtin">print</span>(<span class="str">f"⚠ Ignorando línea inválida: {linea}"</span>)
+    <span class="kw">except</span> <span class="builtin">FileNotFoundError</span>:
+        <span class="builtin">print</span>(<span class="str">f"❌ El archivo {nombre_archivo} no existe."</span>)
+    <span class="kw">return</span> notas
+
+
+<span class="kw">def</span> <span class="fn">promedio</span>(lista):
+    <span class="kw">if</span> <span class="kw">not</span> lista:
+        <span class="kw">return</span> <span class="num">0</span>
+    <span class="kw">return</span> <span class="builtin">sum</span>(lista) / <span class="builtin">len</span>(lista)
+
+
+<span class="comment"># Programa principal</span>
+notas = <span class="fn">leer_notas</span>(<span class="str">"notas.txt"</span>)
+<span class="kw">if</span> notas:
+    <span class="builtin">print</span>(<span class="str">f"Se leyeron {len(notas)} notas"</span>)
+    <span class="builtin">print</span>(<span class="str">f"Promedio: {promedio(notas):.2f}"</span>)
+<span class="kw">else</span>:
+    <span class="builtin">print</span>(<span class="str">"No hay notas para procesar"</span>)</pre>
+          </div>
+
+          <div class="callout tip">
+            <div class="callout-label">Patrón "ask forgiveness, not permission"</div>
+            <p>En Python es común <strong>intentar la operación</strong> y manejar el error si falla, en lugar de verificar primero si se puede hacer. Es más limpio y elegante. Por ejemplo, en lugar de verificar si un archivo existe antes de abrirlo, se intenta abrirlo y se captura <code>FileNotFoundError</code> si no.</p>
+          </div>
+
+          <div class="prose">
+            <h3>Lanzar tus propios errores con raise</h3>
+            <p>A veces tu propia función necesita decir "esto no debería pasar". Para eso usas <code>raise</code>:</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">raise.py</span>
+            </div>
+<pre><span class="kw">def</span> <span class="fn">validar_nota</span>(nota):
+    <span class="kw">if</span> nota &lt; <span class="num">0</span> <span class="kw">or</span> nota &gt; <span class="num">5</span>:
+        <span class="kw">raise</span> <span class="builtin">ValueError</span>(<span class="str">f"Nota inválida: {nota} (debe estar entre 0 y 5)"</span>)
+    <span class="kw">return</span> nota
+
+<span class="kw">try</span>:
+    <span class="fn">validar_nota</span>(<span class="num">7.5</span>)
+<span class="kw">except</span> <span class="builtin">ValueError</span> <span class="kw">as</span> e:
+    <span class="builtin">print</span>(<span class="str">f"Error: {e}"</span>)
+<span class="comment"># → Error: Nota inválida: 7.5 (debe estar entre 0 y 5)</span></pre>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="page-nav">
+      <a href="05-funciones.html">
+        <span class="page-nav-label">← Anterior</span>
+        <span class="page-nav-title">Funciones</span>
+      </a>
+      <a href="07-ejercicios.html" class="page-nav-next">
+        <span class="page-nav-label">Siguiente →</span>
+        <span class="page-nav-title">Ejercicios</span>
+      </a>
+    </div>
+
+    <div class="footer">
+      <span>Curso Python · Grado 11° · v.2.0</span>
+      <span>🐍 Hecho para estudiantes</span>
+    </div>
+
+  </main>
+</div>
+
+<script src="assets/script.js"></script>
+</body>
+</html>

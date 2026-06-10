@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ejercicios · Curso Python</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700;9..144,900&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<button class="burger" onclick="toggleSidebar()" aria-label="Menú">☰</button>
+
+<div class="layout">
+  <aside class="sidebar">
+    <a href="index.html" class="sidebar-brand">
+      <span class="sidebar-mark">π</span>
+      <span class="sidebar-brand-text">
+        <span class="sidebar-brand-title">Python</span>
+        <span class="sidebar-brand-sub">CURSO · 11°</span>
+      </span>
+    </a>
+
+    <div class="sidebar-section">Inicio</div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html"><span class="nav-num">00</span>Presentación</a></li>
+    </ul>
+
+    <div class="sidebar-section">Unidades</div>
+    <ul class="sidebar-nav">
+      <li><a href="01-fundamentos.html"><span class="nav-num">01</span>Fundamentos</a></li>
+      <li><a href="02-operadores-condicionales.html"><span class="nav-num">02</span>Lógica y decisiones</a></li>
+      <li><a href="03-ciclos.html"><span class="nav-num">03</span>Ciclos</a></li>
+      <li><a href="04-colecciones.html"><span class="nav-num">04</span>Colecciones</a></li>
+      <li><a href="05-funciones.html"><span class="nav-num">05</span>Funciones</a></li>
+      <li><a href="06-archivos-errores.html"><span class="nav-num">06</span>Archivos y errores</a></li>
+    </ul>
+
+    <div class="sidebar-section">Práctica</div>
+    <ul class="sidebar-nav">
+      <li><a href="07-ejercicios.html"><span class="nav-num">07</span>Ejercicios</a></li>
+      <li><a href="08-proyecto.html"><span class="nav-num">08</span>Proyecto final</a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      v.2.0 · 2026<br>
+      Hecho con 🐍 para 11°
+    </div>
+  </aside>
+
+  <main class="main">
+
+<style>
+/* Tabs de nivel */
+.level-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+}
+.level-tab {
+  padding: 12px 20px;
+  background: transparent;
+  border: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  position: relative;
+  top: 1px;
+}
+.level-tab:hover { color: var(--ink); }
+.level-tab.active {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+.level-panel { display: none; }
+.level-panel.active { display: flex; flex-direction: column; gap: 40px; }
+
+/* Tarjeta de ejercicio */
+.ex-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.ex-card-header {
+  padding: 22px 28px;
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.ex-card-id {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+.ex-card-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.ex-card-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 50px;
+  background: var(--ink);
+  color: var(--bg);
+}
+.ex-card-tag.basico { background: var(--accent-2); }
+.ex-card-tag.intermedio { background: var(--accent-4); }
+.ex-card-tag.avanzado { background: var(--accent-5); }
+.ex-card-body { padding: 28px; }
+.ex-card-body p { color: var(--ink-soft); margin-bottom: 12px; }
+.ex-card-body h4 {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin: 16px 0 8px;
+}
+.ex-card-body ul {
+  margin-left: 20px;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+.ex-card-body ul li { margin-bottom: 6px; }
+
+details.solution {
+  margin-top: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+details.solution summary {
+  padding: 14px 20px;
+  background: var(--bg-alt);
+  cursor: pointer;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+  font-weight: 600;
+  list-style: none;
+}
+details.solution summary::before {
+  content: '▶ ';
+  color: var(--accent);
+  margin-right: 8px;
+  transition: transform 0.2s;
+  display: inline-block;
+}
+details.solution[open] summary::before { transform: rotate(90deg); }
+details.solution summary:hover { background: var(--line-soft); }
+details.solution .code-block { border-radius: 0; }
+</style>
+
+    <header class="page-header">
+      <div class="breadcrumb">
+        <a href="index.html">Curso</a>
+        <span class="breadcrumb-sep">/</span>
+        <span>Unidad 07</span>
+      </div>
+      <h1 class="page-title">Ejercicios<br>por <em>niveles.</em></h1>
+      <p class="page-subtitle">Doce ejercicios distribuidos en tres niveles: básico, intermedio y avanzado. Cada uno con su enunciado claro, requisitos y solución escondida — inténtalo primero antes de mirar.</p>
+      <div class="page-meta">
+        <div class="page-meta-item"><strong>12</strong> ejercicios</div>
+        <div class="page-meta-item"><strong>3</strong> niveles</div>
+        <div class="page-meta-item"><strong>~3 hrs</strong> de práctica</div>
+      </div>
+    </header>
+
+    <div class="callout tip">
+      <div class="callout-label">Cómo aprovechar los ejercicios</div>
+      <p><strong>1.</strong> Lee el enunciado con calma. <strong>2.</strong> Intenta resolverlo por tu cuenta, aunque te tome tiempo. <strong>3.</strong> Si te trabas, repasa la unidad correspondiente. <strong>4.</strong> Solo después de intentarlo de verdad, mira la solución. Compararla con la tuya es el mejor aprendizaje.</p>
+    </div>
+
+    <div style="margin-top: 32px;">
+      <div class="level-tabs">
+        <button class="level-tab active" data-level="basico" onclick="switchLevel('basico')">Nivel básico</button>
+        <button class="level-tab" data-level="intermedio" onclick="switchLevel('intermedio')">Nivel intermedio</button>
+        <button class="level-tab" data-level="avanzado" onclick="switchLevel('avanzado')">Nivel avanzado</button>
+      </div>
+
+      <!-- ================ NIVEL BÁSICO ================ -->
+      <div class="level-panel active" data-panel="basico">
+
+        <article class="ex-card">
+          <header class="ex-card-header">
+            <div>
+              <div class="ex-card-id">EJERCICIO 01</div>
+              <h3 class="ex-card-title">Conversor de temperatura</h3>
+            </div>
+            <span class="ex-card-tag basico">Básico</span>
+          </header>
+          <div class="ex-card-body">
+            <p>Crea un programa que pida una temperatura en grados Celsius y la convierta a Fahrenheit usando la fórmula <code>F = C × 9/5 + 32</code>.</p>
+            <h4>Requisitos</h4>
+            <ul>
+              <li>Pedir la temperatura al usuario.</li>
+              <li>Convertirla y mostrar el resultado con 1 decimal.</li>
+              <li>Indicar a qué clima corresponde (frío &lt; 50°F, templado 50-77°F, caliente &gt; 77°F).</li>
+            </ul>
+            <details class="solution">
+              <summary>Ver solución</summary>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-filename">solucion_01.py</span></div>
+<pre>celsius = <span class="builtin">float</span>(<span class="builtin">input</span>(<span class="str">"Temperatura en °C: "</span>))
+fahrenheit = celsius * <span class="num">9</span>/<span class="num">5</span> + <span class="num">32</span>
+
+<span class="builtin">print</span>(<span class="str">f"{celsius}°C = {fahrenheit:.1f}°F"</span>)
+
+<span class="kw">if</span> fahrenheit &lt; <span class="num">50</span>:
+    <span class="builtin">print</span>(<span class="str">"Clima: frío 🥶"</span>)
+<span class="kw">elif</span> fahrenheit &lt;= <span class="num">77</span>:
+    <span class="builtin">print</span>(<span class="str">"Clima: templado 😊"</span>)
+<span class="kw">else</span>:
+    <span class="builtin">print</span>(<span class="str">"Clima: caliente 🥵"</span>)</pre>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <header class="ex-card-header">
+            <div>
+              <div class="ex-card-id">EJERCICIO 02</div>
+              <h3 class="ex-card-title">Par o impar</h3>
+            </div>
+            <span class="ex-card-tag basico">Básico</span>
+          </header>
+          <div class="ex-card-body">
+            <p>Pide un número entero al usuario y determina si es par o impar usando el operador módulo (<code>%</code>).</p>
+            <h4>Pista</h4>
+            <p>Un número es par si <code>n % 2 == 0</code>.</p>
+            <details class="solution">
+              <summary>Ver solución</summary>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-filename">solucion_02.py</span></div>
+<pre>numero = <span class="builtin">int</span>(<span class="builtin">input</span>(<span class="str">"Ingresa un número entero: "</span>))
+
+<span class="kw">if</span> numero % <span class="num">2</span> == <span class="num">0</span>:
+    <span class="builtin">print</span>(<span class="str">f"{numero} es PAR"</span>)
+<span class="kw">else</span>:
+    <span class="builtin">print</span>(<span class="str">f"{numero} es IMPAR"</span>)</pre>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <header class="ex-card-header">
+            <div>
+              <div class="ex-card-id">EJERCICIO 03</div>
+              <h3 class="ex-card-title">Calculadora del año de nacimiento</h3>
+            </div>
+            <span class="ex-card-tag basico">Básico</span>
+          </header>
+          <div class="ex-card-body">
+            <p>Crea un programa que pida la edad de una persona y calcule en qué año nació, asumiendo que ya cumplió años este año.</p>
+            <h4>Requisitos</h4>
+            <ul>
+              <li>Pedir nombre y edad.</li>
+              <li>Usar el año actual (2026) para calcular.</li>
+              <li>Mostrar un mensaje personalizado.</li>
+            </ul>
+            <details class="solution">
+              <summary>Ver solución</summary>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-filename">solucion_03.py</span></div>
+<pre>nombre = <span class="builtin">input</span>(<span class="str">"¿Cómo te llamas? "</span>)
+edad = <span class="builtin">int</span>(<span class="builtin">input</span>(<span class="str">"¿Cuántos años tienes? "</span>))
+
+año_actual = <span class="num">2026</span>
+año_nacimiento = año_actual - edad
+
+<span class="builtin">print</span>(<span class="str">f"{nombre}, naciste en el año {año_nacimiento}."</span>)</pre>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <header class="ex-card-header">
+            <div>
+              <div class="ex-card-id">EJERCICIO 04</div>
+              <h3 class="ex-card-title">Tabla de multiplicar</h3>
+            </div>
+            <span class="ex-card-tag basico">Básico</span>
+          </header>
+          <div class="ex-card-body">
+            <p>Pide un número al usuario e imprime su tabla de multiplicar del 1 al 10 usando un ciclo <code>for</code>.</p>
+            <h4>Salida esperada (si ingresa 7)</h4>
+            <p style="font-family: 'JetBrains Mono', monospace; font-size: 13px;">7 × 1 = 7<br>7 × 2 = 14<br>...<br>7 × 10 = 70</p>
+            <details class="solution">
+              <summary>Ver solución</summary>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-filename">solucion_04.py</span></div>
+<pre>numero = <span class="builtin">int</span>(<span class="builtin">input</span>(<span class="str">"¿Qué tabla quieres ver? "</span>))
+
+<span class="builtin">print</span>(<span class="str">f"\n=== Tabla del {numero} ==="</span>)
+<span class="kw">for</span> i <span class="kw">in</span> <span class="builtin">range</span>(<span class="num">1</span>, <span class="num">11</span>):
+    <span class="builtin">print</span>(<span class="str">f"{numero} × {i} = {numero * i}"</span>)</pre>
+              </div>
+            </details>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- ================ NIVEL INTERMEDIO ================ -->
+      <div class="level-panel" data-panel="intermedio">
+
+        <article class="ex-card">
+          <header class="ex-card-header">
+            <div>
+              <div class="ex-card-id">EJERCICIO 05</div>
+              <h3 class="ex-card-title">Adivina el número</h3>
+            </div>
+            <span class="ex-card-tag intermedio">Intermedio</span>
+          </header>
+          <div class="ex-card-body">
+            <p>Un juego clásico: el programa elige un número aleatorio entre 1 y 100, y el usuario debe adivinarlo. En cada intento, el programa le dice si su número es mayor o menor.</p>
+            <h4>Requisitos</h4>
+            <ul>
+              <li>Usar <code>random.randint(1, 100)</code> para el número secreto.</li>
+              <li>Contar los intentos.</li>
+              <li>Cuando acierte, mostrar cuántos intentos le tomó.</li>
+            </ul>
+            <details class="solution">
+              <summary>Ver solución</summary>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-filename">solucion_05.py</span></div>
+<pre><span class="kw">import</span> random
+
+secreto = random.<span class="fn">randint</span>(<span class="num">1</span>, <span class="num">100</span>)
+intentos = <span class="num">0</span>
+adivinado = <span class="kw">False</span>
+
+<span class="builtin">print</span>(<span class="str">"🎯 Adivina el número entre 1 y 100"</span>)
+
+<span class="kw">while</span> <span class="kw">not</span> adivinado:
+    intento = <span class="builtin">int</span>(<span class="builtin">input</span>(<span class="str">"Tu número: "</span>))
+    intentos += <span class="num">1</span>
+
+    <span class="kw">if</span> intento &lt; secreto:
+        <span class="builtin">print</span>(<span class="str">"📈 Más alto"</span>)
+    <span class="kw">elif</span> intento &gt; secreto:
+        <span class="builtin">print</span>(<span class="str">"📉 Más bajo"</span>)
+    <span class="kw">else</span>:
+        <span class="builtin">print</span>(<span class="str">f"🎉 ¡Acertaste en {intentos} intentos!"</span>)
+        adivinado = <span class="kw">True</span></pre>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <header class="ex-card-header">
+            <div>
+              <div class="ex-card-id">EJERCICIO 06</div>
+              <h3 class="ex-card-title">Calculadora de promedio</h3>
+            </div>
+            <span class="ex-card-tag intermedio">Intermedio</span>
+          </header>
+          <div class="ex-card-body">
+            <p>Pide al usuario una cantidad de notas y luego cada una. Calcula el promedio, la nota más alta y la más baja.</p>
+            <h4>Requisitos</h4>
+            <ul>
+              <li>Validar que las notas estén entre 0 y 5.</li>
+              <li>Guardar las notas en una lista.</li>
+              <li>Usar <code>sum()</code>, <code>max()</code>, <code>min()</code> y <code>len()</code>.</li>
+            </ul>
+            <details class="solution">
+              <summary>Ver solución</summary>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-filename">solucion_06.py</span></div>
+<pre>n = <span class="builtin">int</span>(<span class="builtin">input</span>(<span class="str">"¿Cuántas notas tienes? "</span>))
+notas = []
+
+<span class="kw">for</span> i <span class="kw">in</span> <span class="builtin">range</span>(<span class="num">1</span>, n + <span class="num">1</span>):
+    <span class="kw">while</span> <span class="kw">True</span>:
+        nota = <span class="builtin">float</span>(<span class="builtin">input</span>(<span class="str">f"Nota {i}: "</span>))
+        <span class="kw">if</span> <span class="num">0</span> &lt;= nota &lt;= <span class="num">5</span>:
+            notas.<span class="fn">append</span>(nota)
+            <span class="kw">break</span>
+        <span class="builtin">print</span>(<span class="str">"⚠ La nota debe estar entre 0 y 5"</span>)
+
+promedio = <span class="builtin">sum</span>(notas) / <span class="builtin">len</span>(notas)
+<span class="builtin">print</span>(<span class="str">f"\nPromedio: {promedio:.2f}"</span>)
+<span class="builtin">print</span>(<span class="str">f"Nota más alta: {max(notas)}"</span>)
+<span class="builtin">print</span>(<span class="str">f"Nota más baja: {min(notas)}"</span>)</pre>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <header class="ex-card-header">
+            <div>
+              <div class="ex-card-id">EJERCICIO 07</div>
+              <h3 class="ex-card-title">Contador de vocales</h3>
+            </div>
+            <span class="ex-card-tag intermedio">Intermedio</span>
+          </header>
+          <div class="ex-card-body">
+            <p>Pide una frase al usuario y cuenta cuántas vocales tiene (a, e, i, o, u). El programa debe contar también vocales con tilde y no debe distinguir mayúsculas de minúsculas.</p>
+            <h4>Pista</h4>
+            <p>Usa <code>.lower()</code> para convertir a minúsculas y guarda las vocales en una cadena para comparar fácilmente.</p>
+            <details class="solution">
+              <summary>Ver solución</summary>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-filename">solucion_07.py</span></div>
+<pre>frase = <span class="builtin">input</span>(<span class="str">"Escribe una frase: "</span>).<span class="fn">lower</span>()
+vocales = <span class="str">"aeiouáéíóú"</span>
+
+contador = <span class="num">0</span>
+<span class="kw">for</span> letra <span class="kw">in</span> frase:
+    <span class="kw">if</span> letra <span class="kw">in</span> vocales:
+        contador += <span class="num">1</span>
+
+<span class="builtin">print</span>(<span class="str">f"La frase tiene {contador} vocales"</span>)</pre>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <header class="ex-card-header">
+            <div>
+              <div class="ex-card-id">EJERCICIO 08</div>
+              <h3 class="ex-card-title">Calculadora con menú</h3>
+            </div>
+            <span class="ex-card-tag intermedio">Intermedio</span>
+          </header>
+          <div class="ex-card-body">
+            <p>Crea una calculadora que muestre un menú con operaciones (+, -, ×, ÷). El usuario elige una y se le piden los dos números. El programa repite hasta que el usuario elija "salir".</p>
+            <h4>Requisitos</h4>
+            <ul>
+              <li>Usar funciones para cada operación.</li>
+              <li>Manejar la división por cero.</li>
+              <li>Validar la opción del menú.</li>
+            </ul>
+            <details class="solution">
+              <summary>Ver solución</summary>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-filename">solucion_08.py</span></div>
+<pre><span class="kw">def</span> <span class="fn">sumar</span>(a, b): <span class="kw">return</span> a + b
+<span class="kw">def</span> <span class="fn">restar</span>(a, b): <span class="kw">return</span> a - b
+<span class="kw">def</span> <span class="fn">multiplicar</span>(a, b): <span class="kw">return</span> a * b
+<span class="kw">def</span> <span class="fn">dividir</span>(a, b):
+    <span class="kw">if</span> b == <span class="num">0</span>: <span class="kw">return</span> <span class="str">"Error: división por cero"</span>
+    <span class="kw">return</span> a / b
+
+<span class="kw">while</span> <span class="kw">True</span>:
+    <span class="builtin">print</span>(<span class="str">"\n=== CALCULADORA ==="</span>)
+    <span class="builtin">print</span>(<span class="str">"1. Sumar  2. Restar  3. Multiplicar  4. Dividir  5. Salir"</span>)
+    opcion = <span class="builtin">input</span>(<span class="str">"Elige: "</span>)
+
+    <span class="kw">if</span> opcion == <span class="str">"5"</span>:
+        <span class="builtin">print</span>(<span class="str">"¡Hasta luego!"</span>)
+        <span class="kw">break</span>
+
+    <span class="kw">if</span> opcion <span class="kw">not</span> <span class="kw">in</span> [<span class="str">"1"</span>, <span class="str">"2"</span>, <span class="str">"3"</span>, <span class="str">"4"</span>]:
+        <span class="builtin">print</span>(<span class="str">"⚠ Opción inválida"</span>)
+        <span class="kw">continue</span>
+
+    a = <span class="builtin">float</span>(<span class="builtin">input</span>(<span class="str">"Número 1: "</span>))
+    b = <span class="builtin">float</span>(<span class="builtin">input</span>(<span class="str">"Número 2: "</span>))
+
+    operaciones = {<span class="str">"1"</span>: sumar, <span class="str">"2"</span>: restar, <span class="str">"3"</span>: multiplicar, <span class="str">"4"</span>: dividir}
+    <span class="builtin">print</span>(<span class="str">f"Resultado: {operaciones[opcion](a, b)}"</span>)</pre>
+              </div>
+            </details>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- ================ NIVEL AVANZADO ================ -->
+      <div class="level-panel" data-panel="avanzado">
+
+        <article class="ex-card">
+          <header class="ex-card-header">
+            <div>
+              <div class="ex-card-id">EJERCICIO 09</div>
+              <h3 class="ex-card-title">Lista de tareas (TO-DO)</h3>
+            </div>
+            <span class="ex-card-tag avanzado">Avanzado</span>
+          </header>
+          <div class="ex-card-body">
+            <p>Crea una aplicación de lista de tareas con menú: agregar tarea, ver tareas, marcar como completada, eliminar tarea, salir. Guarda las tareas en una lista de diccionarios.</p>
+            <h4>Estructura de cada tarea</h4>
+            <p style="font-family: 'JetBrains Mono', monospace; font-size: 13px;">{"texto": "Estudiar Python", "hecho": False}</p>
+            <details class="solution">
+              <summary>Ver solución</summary>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-filename">solucion_09.py</span></div>
+<pre>tareas = []
+
+<span class="kw">def</span> <span class="fn">mostrar_menu</span>():
+    <span class="builtin">print</span>(<span class="str">"\n=== LISTA DE TAREAS ==="</span>)
+    <span class="builtin">print</span>(<span class="str">"1. Agregar  2. Ver  3. Completar  4. Eliminar  5. Salir"</span>)
+
+<span class="kw">def</span> <span class="fn">ver_tareas</span>():
+    <span class="kw">if</span> <span class="kw">not</span> tareas:
+        <span class="builtin">print</span>(<span class="str">"📭 Sin tareas"</span>); <span class="kw">return</span>
+    <span class="kw">for</span> i, t <span class="kw">in</span> <span class="builtin">enumerate</span>(tareas, <span class="num">1</span>):
+        marca = <span class="str">"✓"</span> <span class="kw">if</span> t[<span class="str">"hecho"</span>] <span class="kw">else</span> <span class="str">"○"</span>
+        <span class="builtin">print</span>(<span class="str">f"  {i}. [{marca}] {t['texto']}"</span>)
+
+<span class="kw">while</span> <span class="kw">True</span>:
+    <span class="fn">mostrar_menu</span>()
+    op = <span class="builtin">input</span>(<span class="str">"Opción: "</span>)
+
+    <span class="kw">if</span> op == <span class="str">"1"</span>:
+        texto = <span class="builtin">input</span>(<span class="str">"Nueva tarea: "</span>)
+        tareas.<span class="fn">append</span>({<span class="str">"texto"</span>: texto, <span class="str">"hecho"</span>: <span class="kw">False</span>})
+    <span class="kw">elif</span> op == <span class="str">"2"</span>:
+        <span class="fn">ver_tareas</span>()
+    <span class="kw">elif</span> op == <span class="str">"3"</span>:
+        <span class="fn">ver_tareas</span>()
+        <span class="kw">try</span>:
+            i = <span class="builtin">int</span>(<span class="builtin">input</span>(<span class="str">"¿Cuál completar? "</span>)) - <span class="num">1</span>
+            tareas[i][<span class="str">"hecho"</span>] = <span class="kw">True</span>
+        <span class="kw">except</span> (<span class="builtin">ValueError</span>, <span class="builtin">IndexError</span>):
+            <span class="builtin">print</span>(<span class="str">"⚠ Número inválido"</span>)
+    <span class="kw">elif</span> op == <span class="str">"4"</span>:
+        <span class="fn">ver_tareas</span>()
+        <span class="kw">try</span>:
+            i = <span class="builtin">int</span>(<span class="builtin">input</span>(<span class="str">"¿Cuál eliminar? "</span>)) - <span class="num">1</span>
+            tareas.<span class="fn">pop</span>(i)
+        <span class="kw">except</span> (<span class="builtin">ValueError</span>, <span class="builtin">IndexError</span>):
+            <span class="builtin">print</span>(<span class="str">"⚠ Número inválido"</span>)
+    <span class="kw">elif</span> op == <span class="str">"5"</span>:
+        <span class="builtin">print</span>(<span class="str">"¡Hasta luego!"</span>); <span class="kw">break</span></pre>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <header class="ex-card-header">
+            <div>
+              <div class="ex-card-id">EJERCICIO 10</div>
+              <h3 class="ex-card-title">Validador de contraseñas</h3>
+            </div>
+            <span class="ex-card-tag avanzado">Avanzado</span>
+          </header>
+          <div class="ex-card-body">
+            <p>Crea una función que evalúe la seguridad de una contraseña según reglas: longitud mínima, mayúsculas, minúsculas, números y símbolos especiales.</p>
+            <h4>Reglas (cada una vale 1 punto)</h4>
+            <ul>
+              <li>Al menos 8 caracteres</li>
+              <li>Al menos una mayúscula</li>
+              <li>Al menos una minúscula</li>
+              <li>Al menos un número</li>
+              <li>Al menos un símbolo (!@#$%^&*)</li>
+            </ul>
+            <p>Muestra el puntaje (0-5) y una clasificación: 0-1 muy débil, 2-3 débil, 4 buena, 5 excelente.</p>
+            <details class="solution">
+              <summary>Ver solución</summary>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-filename">solucion_10.py</span></div>
+<pre><span class="kw">def</span> <span class="fn">evaluar</span>(pwd):
+    puntos = <span class="num">0</span>
+    simbolos = <span class="str">"!@#$%^&amp;*"</span>
+
+    <span class="kw">if</span> <span class="builtin">len</span>(pwd) &gt;= <span class="num">8</span>: puntos += <span class="num">1</span>
+    <span class="kw">if</span> <span class="builtin">any</span>(c.<span class="fn">isupper</span>() <span class="kw">for</span> c <span class="kw">in</span> pwd): puntos += <span class="num">1</span>
+    <span class="kw">if</span> <span class="builtin">any</span>(c.<span class="fn">islower</span>() <span class="kw">for</span> c <span class="kw">in</span> pwd): puntos += <span class="num">1</span>
+    <span class="kw">if</span> <span class="builtin">any</span>(c.<span class="fn">isdigit</span>() <span class="kw">for</span> c <span class="kw">in</span> pwd): puntos += <span class="num">1</span>
+    <span class="kw">if</span> <span class="builtin">any</span>(c <span class="kw">in</span> simbolos <span class="kw">for</span> c <span class="kw">in</span> pwd): puntos += <span class="num">1</span>
+
+    <span class="kw">return</span> puntos
+
+<span class="kw">def</span> <span class="fn">clasificar</span>(p):
+    <span class="kw">if</span> p &lt;= <span class="num">1</span>: <span class="kw">return</span> <span class="str">"Muy débil 🔴"</span>
+    <span class="kw">if</span> p &lt;= <span class="num">3</span>: <span class="kw">return</span> <span class="str">"Débil 🟠"</span>
+    <span class="kw">if</span> p == <span class="num">4</span>: <span class="kw">return</span> <span class="str">"Buena 🟡"</span>
+    <span class="kw">return</span> <span class="str">"Excelente 🟢"</span>
+
+pwd = <span class="builtin">input</span>(<span class="str">"Tu contraseña: "</span>)
+p = <span class="fn">evaluar</span>(pwd)
+<span class="builtin">print</span>(<span class="str">f"Puntaje: {p}/5 → {clasificar(p)}"</span>)</pre>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <header class="ex-card-header">
+            <div>
+              <div class="ex-card-id">EJERCICIO 11</div>
+              <h3 class="ex-card-title">Análisis de ventas desde archivo</h3>
+            </div>
+            <span class="ex-card-tag avanzado">Avanzado</span>
+          </header>
+          <div class="ex-card-body">
+            <p>Crea un archivo <code>ventas.txt</code> con líneas en formato <code>producto,cantidad,precio</code>. Por ejemplo: <code>Arroz,3,4500</code>. El programa debe leer el archivo y mostrar: total vendido, producto con más unidades, producto que generó más dinero.</p>
+            <details class="solution">
+              <summary>Ver solución</summary>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-filename">solucion_11.py</span></div>
+<pre>ventas = []
+
+<span class="kw">try</span>:
+    <span class="kw">with</span> <span class="builtin">open</span>(<span class="str">"ventas.txt"</span>, <span class="str">"r"</span>, encoding=<span class="str">"utf-8"</span>) <span class="kw">as</span> f:
+        <span class="kw">for</span> linea <span class="kw">in</span> f:
+            partes = linea.<span class="fn">strip</span>().<span class="fn">split</span>(<span class="str">","</span>)
+            <span class="kw">if</span> <span class="builtin">len</span>(partes) == <span class="num">3</span>:
+                producto, cantidad, precio = partes
+                ventas.<span class="fn">append</span>({
+                    <span class="str">"producto"</span>: producto,
+                    <span class="str">"cantidad"</span>: <span class="builtin">int</span>(cantidad),
+                    <span class="str">"precio"</span>: <span class="builtin">float</span>(precio),
+                    <span class="str">"total"</span>: <span class="builtin">int</span>(cantidad) * <span class="builtin">float</span>(precio)
+                })
+<span class="kw">except</span> <span class="builtin">FileNotFoundError</span>:
+    <span class="builtin">print</span>(<span class="str">"❌ Archivo no encontrado"</span>)
+    <span class="builtin">exit</span>()
+
+total_general = <span class="builtin">sum</span>(v[<span class="str">"total"</span>] <span class="kw">for</span> v <span class="kw">in</span> ventas)
+mas_unidades = <span class="builtin">max</span>(ventas, key=<span class="kw">lambda</span> v: v[<span class="str">"cantidad"</span>])
+mas_ingreso = <span class="builtin">max</span>(ventas, key=<span class="kw">lambda</span> v: v[<span class="str">"total"</span>])
+
+<span class="builtin">print</span>(<span class="str">f"Total vendido: ${total_general:,.0f}"</span>)
+<span class="builtin">print</span>(<span class="str">f"Más unidades: {mas_unidades['producto']} ({mas_unidades['cantidad']})"</span>)
+<span class="builtin">print</span>(<span class="str">f"Más ingreso: {mas_ingreso['producto']} (${mas_ingreso['total']:,.0f})"</span>)</pre>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <header class="ex-card-header">
+            <div>
+              <div class="ex-card-id">EJERCICIO 12</div>
+              <h3 class="ex-card-title">Juego: Piedra, papel o tijera</h3>
+            </div>
+            <span class="ex-card-tag avanzado">Avanzado</span>
+          </header>
+          <div class="ex-card-body">
+            <p>Implementa el juego clásico: el usuario juega contra la computadora. Lleva el marcador de victorias, derrotas y empates, y permite jugar varias rondas hasta que el usuario decida salir.</p>
+            <details class="solution">
+              <summary>Ver solución</summary>
+              <div class="code-block">
+                <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-filename">solucion_12.py</span></div>
+<pre><span class="kw">import</span> random
+
+opciones = [<span class="str">"piedra"</span>, <span class="str">"papel"</span>, <span class="str">"tijera"</span>]
+gana = {<span class="str">"piedra"</span>: <span class="str">"tijera"</span>, <span class="str">"papel"</span>: <span class="str">"piedra"</span>, <span class="str">"tijera"</span>: <span class="str">"papel"</span>}
+
+marcador = {<span class="str">"yo"</span>: <span class="num">0</span>, <span class="str">"pc"</span>: <span class="num">0</span>, <span class="str">"empates"</span>: <span class="num">0</span>}
+
+<span class="kw">while</span> <span class="kw">True</span>:
+    <span class="builtin">print</span>(<span class="str">"\n--- Piedra, Papel o Tijera ---"</span>)
+    yo = <span class="builtin">input</span>(<span class="str">"Tu jugada (piedra/papel/tijera/salir): "</span>).<span class="fn">lower</span>()
+
+    <span class="kw">if</span> yo == <span class="str">"salir"</span>:
+        <span class="builtin">print</span>(<span class="str">f"\nMarcador final: {marcador}"</span>)
+        <span class="kw">break</span>
+
+    <span class="kw">if</span> yo <span class="kw">not</span> <span class="kw">in</span> opciones:
+        <span class="builtin">print</span>(<span class="str">"⚠ Opción inválida"</span>); <span class="kw">continue</span>
+
+    pc = random.<span class="fn">choice</span>(opciones)
+    <span class="builtin">print</span>(<span class="str">f"PC eligió: {pc}"</span>)
+
+    <span class="kw">if</span> yo == pc:
+        <span class="builtin">print</span>(<span class="str">"🤝 Empate"</span>)
+        marcador[<span class="str">"empates"</span>] += <span class="num">1</span>
+    <span class="kw">elif</span> gana[yo] == pc:
+        <span class="builtin">print</span>(<span class="str">"🎉 ¡Ganaste!"</span>)
+        marcador[<span class="str">"yo"</span>] += <span class="num">1</span>
+    <span class="kw">else</span>:
+        <span class="builtin">print</span>(<span class="str">"💻 Ganó la PC"</span>)
+        marcador[<span class="str">"pc"</span>] += <span class="num">1</span>
+
+    <span class="builtin">print</span>(<span class="str">f"Marcador: {marcador}"</span>)</pre>
+              </div>
+            </details>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="page-nav">
+      <a href="06-archivos-errores.html">
+        <span class="page-nav-label">← Anterior</span>
+        <span class="page-nav-title">Archivos y errores</span>
+      </a>
+      <a href="08-proyecto.html" class="page-nav-next">
+        <span class="page-nav-label">Siguiente →</span>
+        <span class="page-nav-title">Proyecto final</span>
+      </a>
+    </div>
+
+    <div class="footer">
+      <span>Curso Python · Grado 11° · v.2.0</span>
+      <span>🐍 Hecho para estudiantes</span>
+    </div>
+
+  </main>
+</div>
+
+<script src="assets/script.js"></script>
+</body>
+</html>

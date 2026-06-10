@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Funciones · Curso Python</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700;9..144,900&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<button class="burger" onclick="toggleSidebar()" aria-label="Menú">☰</button>
+
+<div class="layout">
+  <aside class="sidebar">
+    <a href="index.html" class="sidebar-brand">
+      <span class="sidebar-mark">π</span>
+      <span class="sidebar-brand-text">
+        <span class="sidebar-brand-title">Python</span>
+        <span class="sidebar-brand-sub">CURSO · 11°</span>
+      </span>
+    </a>
+
+    <div class="sidebar-section">Inicio</div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html"><span class="nav-num">00</span>Presentación</a></li>
+    </ul>
+
+    <div class="sidebar-section">Unidades</div>
+    <ul class="sidebar-nav">
+      <li><a href="01-fundamentos.html"><span class="nav-num">01</span>Fundamentos</a></li>
+      <li><a href="02-operadores-condicionales.html"><span class="nav-num">02</span>Lógica y decisiones</a></li>
+      <li><a href="03-ciclos.html"><span class="nav-num">03</span>Ciclos</a></li>
+      <li><a href="04-colecciones.html"><span class="nav-num">04</span>Colecciones</a></li>
+      <li><a href="05-funciones.html"><span class="nav-num">05</span>Funciones</a></li>
+      <li><a href="06-archivos-errores.html"><span class="nav-num">06</span>Archivos y errores</a></li>
+    </ul>
+
+    <div class="sidebar-section">Práctica</div>
+    <ul class="sidebar-nav">
+      <li><a href="07-ejercicios.html"><span class="nav-num">07</span>Ejercicios</a></li>
+      <li><a href="08-proyecto.html"><span class="nav-num">08</span>Proyecto final</a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      v.2.0 · 2026<br>
+      Hecho con 🐍 para 11°
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="page-header">
+      <div class="breadcrumb">
+        <a href="index.html">Curso</a>
+        <span class="breadcrumb-sep">/</span>
+        <span>Unidad 05</span>
+      </div>
+      <h1 class="page-title">Funciones:<br>código <em>reutilizable.</em></h1>
+      <p class="page-subtitle">Cómo crear "mini-programas" dentro de tu programa. Funciones, parámetros, retorno, ámbito de variables y todo lo necesario para escribir código limpio y ordenado.</p>
+      <div class="page-meta">
+        <div class="page-meta-item"><strong>3</strong> lecciones</div>
+        <div class="page-meta-item"><strong>8</strong> ejemplos prácticos</div>
+        <div class="page-meta-item"><strong>~40 min</strong> de lectura</div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- LECCIÓN 5.1 -->
+      <article class="lesson" id="que-es-funcion">
+        <header class="lesson-header">
+          <span class="lesson-num">LECCIÓN 5.1</span>
+          <h2 class="lesson-title">¿Qué es una función y para qué sirve?</h2>
+        </header>
+        <div class="lesson-body">
+          <div class="prose">
+            <h3>El problema de repetir código</h3>
+            <p>Imagina que en un programa necesitas saludar a varias personas con un mensaje formal:</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">repetitivo.py</span>
+            </div>
+<pre><span class="builtin">print</span>(<span class="str">"Buenos días, Ana. Bienvenida al sistema."</span>)
+<span class="builtin">print</span>(<span class="str">"Buenos días, Carlos. Bienvenido al sistema."</span>)
+<span class="builtin">print</span>(<span class="str">"Buenos días, Diana. Bienvenida al sistema."</span>)
+<span class="comment"># Y así con 50 personas...</span></pre>
+          </div>
+
+          <div class="prose">
+            <p>Si quisieras cambiar "Buenos días" por "Hola", tendrías que <strong>modificar 50 líneas</strong>. Las funciones resuelven esto: defines el comportamiento <strong>una sola vez</strong> y lo reutilizas tantas veces como necesites.</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">con_funcion.py</span>
+            </div>
+<pre><span class="kw">def</span> <span class="fn">saludar</span>(nombre):
+    <span class="builtin">print</span>(<span class="str">f"Buenos días, {nombre}. Bienvenido/a al sistema."</span>)
+
+<span class="fn">saludar</span>(<span class="str">"Ana"</span>)
+<span class="fn">saludar</span>(<span class="str">"Carlos"</span>)
+<span class="fn">saludar</span>(<span class="str">"Diana"</span>)</pre>
+          </div>
+
+          <div class="diagram-wrap">
+            <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diag-fn-title">
+              <title id="diag-fn-title">Cómo funciona una función: entrada, proceso, salida</title>
+              <g font-family="JetBrains Mono, monospace">
+                <!-- Input -->
+                <rect x="20" y="90" width="120" height="60" rx="10" fill="#FBF8F2" stroke="#2D5A3D" stroke-width="2"/>
+                <text x="80" y="115" text-anchor="middle" font-size="11" fill="#6B6359">ENTRADA</text>
+                <text x="80" y="135" text-anchor="middle" font-size="13" fill="#2D5A3D" font-weight="600">"Ana"</text>
+
+                <path d="M 142 120 L 195 120" stroke="#2D5A3D" stroke-width="2" marker-end="url(#fnA1)"/>
+                <text x="170" y="110" text-anchor="middle" font-size="10" fill="#6B6359">parámetro</text>
+
+                <!-- Función -->
+                <rect x="200" y="50" width="240" height="140" rx="14" fill="#1C1B19"/>
+                <text x="320" y="80" text-anchor="middle" font-size="11" fill="#E8B84A" letter-spacing="0.1em">FUNCIÓN saludar</text>
+                <text x="220" y="115" font-size="13" fill="#FF8A65">def</text>
+                <text x="260" y="115" font-size="13" fill="#7BBF9E">saludar</text>
+                <text x="335" y="115" font-size="13" fill="#F4EFE6">(nombre):</text>
+                <text x="240" y="145" font-size="12" fill="#F4EFE6">print(...)</text>
+                <text x="240" y="170" font-size="10" fill="#8A8275" font-style="italic"># muestra mensaje</text>
+
+                <path d="M 442 120 L 495 120" stroke="#D2451E" stroke-width="2" marker-end="url(#fnA2)"/>
+                <text x="470" y="110" text-anchor="middle" font-size="10" fill="#6B6359">resultado</text>
+
+                <!-- Output -->
+                <rect x="500" y="90" width="120" height="60" rx="10" fill="#FBF8F2" stroke="#D2451E" stroke-width="2"/>
+                <text x="560" y="115" text-anchor="middle" font-size="11" fill="#6B6359">SALIDA</text>
+                <text x="560" y="135" text-anchor="middle" font-size="11" fill="#D2451E" font-weight="600">Hola Ana...</text>
+
+                <defs>
+                  <marker id="fnA1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#2D5A3D"/>
+                  </marker>
+                  <marker id="fnA2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#D2451E"/>
+                  </marker>
+                </defs>
+              </g>
+            </svg>
+            <div class="diagram-caption">Una función: recibe datos, los procesa y devuelve resultado</div>
+          </div>
+
+          <div class="prose">
+            <h3>Las dos partes de una función</h3>
+            <p>Toda función tiene dos momentos: <strong>cuando la defines</strong> (le dices qué hace) y <strong>cuando la llamas</strong> (le pides que se ejecute).</p>
+          </div>
+
+          <div class="two-col">
+            <div class="concept">
+              <div class="concept-label">DEFINIR</div>
+              <h3 class="concept-title">Crear la función</h3>
+              <div class="prose">
+                <p>Usas <code>def</code> + nombre + paréntesis + dos puntos. Luego, indentado, el código que ejecutará.</p>
+                <p style="font-family: 'JetBrains Mono', monospace; font-size: 13px; margin-top: 8px;">def saludar(nombre):<br>&nbsp;&nbsp;&nbsp;&nbsp;print(f"Hola {nombre}")</p>
+              </div>
+            </div>
+            <div class="concept">
+              <div class="concept-label">LLAMAR</div>
+              <h3 class="concept-title">Usar la función</h3>
+              <div class="prose">
+                <p>Escribes el nombre y pasas los valores entre paréntesis. La función se ejecuta en ese momento.</p>
+                <p style="font-family: 'JetBrains Mono', monospace; font-size: 13px; margin-top: 8px;">saludar("Ana")<br>→ Hola Ana</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- LECCIÓN 5.2 -->
+      <article class="lesson" id="parametros-return">
+        <header class="lesson-header">
+          <span class="lesson-num">LECCIÓN 5.2</span>
+          <h2 class="lesson-title">Parámetros y valor de retorno</h2>
+        </header>
+        <div class="lesson-body">
+          <div class="prose">
+            <h3>Parámetros: lo que recibe la función</h3>
+            <p>Los <strong>parámetros</strong> son los datos que la función necesita para hacer su trabajo. Se declaran entre paréntesis al definirla.</p>
+            <p>Una función puede tener <strong>cero, uno o varios</strong> parámetros:</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">parametros.py</span>
+            </div>
+<pre><span class="comment"># Sin parámetros</span>
+<span class="kw">def</span> <span class="fn">saludar</span>():
+    <span class="builtin">print</span>(<span class="str">"¡Hola!"</span>)
+
+<span class="comment"># Con un parámetro</span>
+<span class="kw">def</span> <span class="fn">saludar_a</span>(nombre):
+    <span class="builtin">print</span>(<span class="str">f"Hola, {nombre}"</span>)
+
+<span class="comment"># Con varios parámetros</span>
+<span class="kw">def</span> <span class="fn">presentar</span>(nombre, edad, ciudad):
+    <span class="builtin">print</span>(<span class="str">f"Soy {nombre}, tengo {edad} años y vivo en {ciudad}"</span>)
+
+<span class="comment"># Llamadas</span>
+<span class="fn">saludar</span>()
+<span class="fn">saludar_a</span>(<span class="str">"Ana"</span>)
+<span class="fn">presentar</span>(<span class="str">"Carlos"</span>, <span class="num">17</span>, <span class="str">"Bogotá"</span>)</pre>
+          </div>
+
+          <div class="prose">
+            <h3>Valor de retorno: lo que devuelve la función</h3>
+            <p>Hasta ahora nuestras funciones solo imprimen cosas. Pero lo más útil es cuando <strong>devuelven un valor</strong> que podemos usar después. Eso se hace con la palabra <code>return</code>.</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">return.py</span>
+            </div>
+<pre><span class="kw">def</span> <span class="fn">sumar</span>(a, b):
+    resultado = a + b
+    <span class="kw">return</span> resultado
+
+<span class="comment"># Guardamos lo que devuelve la función</span>
+total = <span class="fn">sumar</span>(<span class="num">5</span>, <span class="num">3</span>)
+<span class="builtin">print</span>(total)         <span class="comment"># → 8</span>
+
+<span class="comment"># O lo usamos directamente en otra operación</span>
+<span class="builtin">print</span>(<span class="fn">sumar</span>(<span class="num">10</span>, <span class="num">20</span>) * <span class="num">2</span>)   <span class="comment"># → 60</span></pre>
+          </div>
+
+          <div class="callout note">
+            <div class="callout-label">print() vs return</div>
+            <p><strong>print()</strong> muestra algo en pantalla, pero el valor se pierde.<br>
+            <strong>return</strong> devuelve un valor que puedes guardar y reutilizar.</p>
+            <p>Una buena función generalmente <em>devuelve</em> resultados; quien la llama decide si los imprime o no.</p>
+          </div>
+
+          <div class="prose">
+            <h3>Parámetros con valores por defecto</h3>
+            <p>Puedes darle un <strong>valor predeterminado</strong> a un parámetro. Si quien llama la función no pasa ese valor, se usa el predeterminado:</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">default.py</span>
+            </div>
+<pre><span class="kw">def</span> <span class="fn">saludar</span>(nombre, idioma=<span class="str">"español"</span>):
+    <span class="kw">if</span> idioma == <span class="str">"español"</span>:
+        <span class="builtin">print</span>(<span class="str">f"Hola, {nombre}"</span>)
+    <span class="kw">elif</span> idioma == <span class="str">"inglés"</span>:
+        <span class="builtin">print</span>(<span class="str">f"Hello, {nombre}"</span>)
+
+<span class="fn">saludar</span>(<span class="str">"Ana"</span>)                  <span class="comment"># → Hola, Ana</span>
+<span class="fn">saludar</span>(<span class="str">"Bob"</span>, <span class="str">"inglés"</span>)         <span class="comment"># → Hello, Bob</span></pre>
+          </div>
+
+          <div class="prose">
+            <h3>Ejemplo integrador: calculadora con funciones</h3>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">calculadora.py</span>
+            </div>
+<pre><span class="kw">def</span> <span class="fn">sumar</span>(a, b): <span class="kw">return</span> a + b
+<span class="kw">def</span> <span class="fn">restar</span>(a, b): <span class="kw">return</span> a - b
+<span class="kw">def</span> <span class="fn">multiplicar</span>(a, b): <span class="kw">return</span> a * b
+
+<span class="kw">def</span> <span class="fn">dividir</span>(a, b):
+    <span class="kw">if</span> b == <span class="num">0</span>:
+        <span class="kw">return</span> <span class="str">"No se puede dividir por cero"</span>
+    <span class="kw">return</span> a / b
+
+<span class="comment"># Programa principal</span>
+num1 = <span class="builtin">float</span>(<span class="builtin">input</span>(<span class="str">"Primer número: "</span>))
+num2 = <span class="builtin">float</span>(<span class="builtin">input</span>(<span class="str">"Segundo número: "</span>))
+
+<span class="builtin">print</span>(<span class="str">f"Suma: {sumar(num1, num2)}"</span>)
+<span class="builtin">print</span>(<span class="str">f"Resta: {restar(num1, num2)}"</span>)
+<span class="builtin">print</span>(<span class="str">f"Producto: {multiplicar(num1, num2)}"</span>)
+<span class="builtin">print</span>(<span class="str">f"División: {dividir(num1, num2)}"</span>)</pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- LECCIÓN 5.3 -->
+      <article class="lesson" id="alcance">
+        <header class="lesson-header">
+          <span class="lesson-num">LECCIÓN 5.3</span>
+          <h2 class="lesson-title">Ámbito de variables (scope)</h2>
+        </header>
+        <div class="lesson-body">
+          <div class="prose">
+            <h3>Variables locales vs globales</h3>
+            <p>Las variables creadas <strong>dentro</strong> de una función solo existen ahí dentro: son <strong>locales</strong>. Las creadas fuera son <strong>globales</strong> y todo el programa las puede leer.</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">alcance.py</span>
+            </div>
+<pre>mensaje = <span class="str">"Hola desde afuera"</span>   <span class="comment"># global</span>
+
+<span class="kw">def</span> <span class="fn">demostrar</span>():
+    secreto = <span class="str">"Solo aquí adentro"</span>  <span class="comment"># local</span>
+    <span class="builtin">print</span>(mensaje)   <span class="comment"># ✓ puede leer globales</span>
+    <span class="builtin">print</span>(secreto)   <span class="comment"># ✓</span>
+
+<span class="fn">demostrar</span>()
+<span class="builtin">print</span>(mensaje)       <span class="comment"># ✓</span>
+<span class="comment"># print(secreto)    ❌ Error: no existe fuera</span></pre>
+          </div>
+
+          <div class="diagram-wrap">
+            <svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diag-scope-title">
+              <title id="diag-scope-title">Alcance de variables: global y local</title>
+              <g font-family="JetBrains Mono, monospace">
+                <!-- Caja global -->
+                <rect x="20" y="20" width="520" height="180" rx="12" fill="#FBF8F2" stroke="#1A1A1A" stroke-width="2"/>
+                <text x="40" y="45" font-size="11" fill="#6B6359" letter-spacing="0.1em">ÁMBITO GLOBAL</text>
+                <text x="40" y="75" font-size="13" fill="#2D5A3D" font-weight="600">mensaje = "Hola desde afuera"</text>
+
+                <!-- Caja local -->
+                <rect x="60" y="100" width="320" height="80" rx="10" fill="#EBE4D6" stroke="#D2451E" stroke-width="2"/>
+                <text x="80" y="125" font-size="10" fill="#D2451E" letter-spacing="0.1em">ÁMBITO LOCAL (demostrar)</text>
+                <text x="80" y="150" font-size="12" fill="#D2451E" font-weight="600">secreto = "Solo aquí adentro"</text>
+                <text x="80" y="170" font-size="11" fill="#6B6359" font-style="italic">↑ ve mensaje | mensaje NO ve a secreto</text>
+
+                <!-- Flecha desde global hacia local (lee) -->
+                <path d="M 200 80 Q 240 100 280 102" stroke="#2D5A3D" stroke-width="2" fill="none" stroke-dasharray="3,3" marker-end="url(#scA1)"/>
+
+                <!-- X que la local no escapa -->
+                <text x="425" y="155" font-size="20" fill="#D2451E">✗</text>
+                <text x="445" y="155" font-size="11" fill="#6B6359">no sale</text>
+
+                <defs>
+                  <marker id="scA1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#2D5A3D"/>
+                  </marker>
+                </defs>
+              </g>
+            </svg>
+            <div class="diagram-caption">Las globales se ven adentro; las locales no salen</div>
+          </div>
+
+          <div class="callout warn">
+            <div class="callout-label">Evita las globales</div>
+            <p>En general, es <strong>mala práctica</strong> usar variables globales dentro de funciones. Es mejor que la función reciba lo que necesite por parámetro y devuelva lo que produzca con <code>return</code>. Así tu código es más predecible.</p>
+          </div>
+
+          <div class="prose">
+            <h3>Documentar tus funciones</h3>
+            <p>Cuando una función hace algo importante, es buena práctica escribir un <strong>docstring</strong>: un texto entre triples comillas que explica qué hace, qué recibe y qué devuelve.</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">docstring.py</span>
+            </div>
+<pre><span class="kw">def</span> <span class="fn">calcular_imc</span>(peso, estatura):
+    <span class="str">"""Calcula el Índice de Masa Corporal.
+
+    Parámetros:
+        peso (float): peso en kilogramos
+        estatura (float): estatura en metros
+
+    Retorna:
+        float: el IMC redondeado a 2 decimales
+    """</span>
+    imc = peso / (estatura ** <span class="num">2</span>)
+    <span class="kw">return</span> <span class="builtin">round</span>(imc, <span class="num">2</span>)
+
+<span class="comment"># Ver la documentación</span>
+<span class="builtin">help</span>(<span class="fn">calcular_imc</span>)</pre>
+          </div>
+
+          <div class="callout tip">
+            <div class="callout-label">Buenas prácticas con funciones</div>
+            <p><strong>1.</strong> Cada función hace UNA cosa y la hace bien.<br>
+            <strong>2.</strong> Su nombre debe describir qué hace (<code>calcular_promedio</code> mejor que <code>cp</code>).<br>
+            <strong>3.</strong> Prefiere <code>return</code> antes que <code>print</code>: separa la lógica de la presentación.<br>
+            <strong>4.</strong> Si una función tiene más de 20 líneas, considera dividirla en varias más pequeñas.</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="page-nav">
+      <a href="04-colecciones.html">
+        <span class="page-nav-label">← Anterior</span>
+        <span class="page-nav-title">Colecciones</span>
+      </a>
+      <a href="06-archivos-errores.html" class="page-nav-next">
+        <span class="page-nav-label">Siguiente →</span>
+        <span class="page-nav-title">Archivos y errores</span>
+      </a>
+    </div>
+
+    <div class="footer">
+      <span>Curso Python · Grado 11° · v.2.0</span>
+      <span>🐍 Hecho para estudiantes</span>
+    </div>
+
+  </main>
+</div>
+
+<script src="assets/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundamentos · Curso Python</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700;9..144,900&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<button class="burger" onclick="toggleSidebar()" aria-label="Menú">☰</button>
+
+<div class="layout">
+  <aside class="sidebar">
+    <a href="index.html" class="sidebar-brand">
+      <span class="sidebar-mark">π</span>
+      <span class="sidebar-brand-text">
+        <span class="sidebar-brand-title">Python</span>
+        <span class="sidebar-brand-sub">CURSO · 11°</span>
+      </span>
+    </a>
+
+    <div class="sidebar-section">Inicio</div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html"><span class="nav-num">00</span>Presentación</a></li>
+    </ul>
+
+    <div class="sidebar-section">Unidades</div>
+    <ul class="sidebar-nav">
+      <li><a href="01-fundamentos.html"><span class="nav-num">01</span>Fundamentos</a></li>
+      <li><a href="02-operadores-condicionales.html"><span class="nav-num">02</span>Lógica y decisiones</a></li>
+      <li><a href="03-ciclos.html"><span class="nav-num">03</span>Ciclos</a></li>
+      <li><a href="04-colecciones.html"><span class="nav-num">04</span>Colecciones</a></li>
+      <li><a href="05-funciones.html"><span class="nav-num">05</span>Funciones</a></li>
+      <li><a href="06-archivos-errores.html"><span class="nav-num">06</span>Archivos y errores</a></li>
+    </ul>
+
+    <div class="sidebar-section">Práctica</div>
+    <ul class="sidebar-nav">
+      <li><a href="07-ejercicios.html"><span class="nav-num">07</span>Ejercicios</a></li>
+      <li><a href="08-proyecto.html"><span class="nav-num">08</span>Proyecto final</a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      v.2.0 · 2026<br>
+      Hecho con 🐍 para 11°
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="page-header">
+      <div class="breadcrumb">
+        <a href="index.html">Curso</a>
+        <span class="breadcrumb-sep">/</span>
+        <span>Unidad 01</span>
+      </div>
+      <h1 class="page-title">Fundamentos<br>de <em>Python.</em></h1>
+      <p class="page-subtitle">Qué es Python, cómo escribir tu primer programa, manejar variables, tipos de datos y comunicarte con el usuario. La base sobre la que se construye todo lo demás.</p>
+      <div class="page-meta">
+        <div class="page-meta-item"><strong>4</strong> lecciones</div>
+        <div class="page-meta-item"><strong>8</strong> ejemplos prácticos</div>
+        <div class="page-meta-item"><strong>~45 min</strong> de lectura</div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- LECCIÓN 1.1 -->
+      <article class="lesson" id="que-es-python">
+        <header class="lesson-header">
+          <span class="lesson-num">LECCIÓN 1.1</span>
+          <h2 class="lesson-title">¿Qué es Python y por qué aprenderlo?</h2>
+        </header>
+        <div class="lesson-body">
+          <div class="two-col">
+            <div class="prose">
+              <h3>Un lenguaje hecho para humanos</h3>
+              <p>Python fue creado en 1991 por <strong>Guido van Rossum</strong>, un programador holandés que quería un lenguaje sencillo de leer y escribir. Lo nombró así en honor al grupo cómico británico <em>Monty Python</em>, no por la serpiente.</p>
+              <p>Hoy, más de 30 años después, Python es uno de los lenguajes más populares del mundo, y se usa para tareas tan distintas como:</p>
+              <ul>
+                <li><strong>Inteligencia artificial</strong>: ChatGPT, recomendaciones de Netflix, asistentes de voz.</li>
+                <li><strong>Análisis de datos</strong>: empresas, hospitales y gobiernos lo usan para entender información.</li>
+                <li><strong>Páginas web</strong>: Instagram, Spotify y Dropbox están construidos con Python.</li>
+                <li><strong>Ciencia</strong>: la NASA lo usa para misiones espaciales.</li>
+                <li><strong>Educación</strong>: es el lenguaje recomendado para empezar a programar.</li>
+              </ul>
+            </div>
+            <div class="concept">
+              <div class="concept-label">¿POR QUÉ PYTHON Y NO OTRO?</div>
+              <h3 class="concept-title">Tres ventajas clave</h3>
+              <div class="prose">
+                <p><strong>1. Legible.</strong> El código se parece al inglés. <code>if edad > 18: print("Mayor")</code> se entiende sin explicación.</p>
+                <p><strong>2. Versátil.</strong> Sirve para web, ciencia, juegos, datos, robótica, IA. Un solo lenguaje, mil usos.</p>
+                <p><strong>3. Comunidad gigante.</strong> Millones de personas lo usan. Si tienes una duda, alguien ya la respondió en internet.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout note">
+            <div class="callout-label">Curiosidad</div>
+            <p>Python se llama así por <strong>Monty Python's Flying Circus</strong>, un programa de comedia inglés de los años 70 que le gustaba a su creador. Por eso muchos ejemplos en la documentación oficial mencionan "spam", "eggs" y "knights".</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- LECCIÓN 1.2 -->
+      <article class="lesson" id="primer-programa">
+        <header class="lesson-header">
+          <span class="lesson-num">LECCIÓN 1.2</span>
+          <h2 class="lesson-title">Tu primer programa</h2>
+        </header>
+        <div class="lesson-body">
+          <div class="prose">
+            <h3>Antes de escribir código, necesitas dónde escribirlo</h3>
+            <p>Hay dos formas de empezar: <strong>en línea</strong> (sin instalar nada) o <strong>en tu computador</strong> (con Python instalado).</p>
+          </div>
+
+          <div class="two-col">
+            <div class="concept">
+              <div class="concept-label">OPCIÓN A · SIN INSTALAR</div>
+              <h3 class="concept-title">Editores online</h3>
+              <div class="prose">
+                <p>Lo más rápido para empezar:</p>
+                <ul>
+                  <li><strong>programiz.com</strong> · editor online en español</li>
+                  <li><strong>replit.com</strong> · plataforma colaborativa</li>
+                  <li><strong>colab.research.google.com</strong> · de Google</li>
+                </ul>
+                <p>Abres el navegador, escribes código y lo ejecutas. Listo.</p>
+              </div>
+            </div>
+            <div class="concept">
+              <div class="concept-label">OPCIÓN B · LOCAL</div>
+              <h3 class="concept-title">Python en tu PC</h3>
+              <div class="prose">
+                <p>Para proyectos serios:</p>
+                <ol>
+                  <li>Ir a <strong>python.org/downloads</strong></li>
+                  <li>Descargar la versión más reciente</li>
+                  <li>Marcar <code>"Add to PATH"</code> al instalar</li>
+                  <li>Instalar <strong>Visual Studio Code</strong></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout warn">
+            <div class="callout-label">Importante</div>
+            <p>Al instalar Python en Windows, <strong>marcar "Add Python to PATH"</strong> es crucial. Sin esa opción, Python no se podrá ejecutar desde la terminal y muchas cosas no funcionarán.</p>
+          </div>
+
+          <div class="prose">
+            <h3>El programa "Hola, mundo"</h3>
+            <p>Es tradición que el primer programa de todo programador muestre el mensaje <em>"Hola, mundo"</em>. Lo creó Brian Kernighan en 1972 y se mantiene como un rito de paso.</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">hola_mundo.py</span>
+            </div>
+<pre><span class="comment"># Mi primer programa en Python</span>
+<span class="builtin">print</span>(<span class="str">"¡Hola, mundo!"</span>)
+<span class="builtin">print</span>(<span class="str">"Me llamo Ana María"</span>)
+<span class="builtin">print</span>(<span class="str">"Estudio en grado 11°"</span>)</pre>
+          </div>
+
+          <div class="prose">
+            <h4>¿Qué hace cada línea?</h4>
+            <ul>
+              <li><code>print(...)</code> es una <strong>función</strong> incorporada que muestra en pantalla lo que le pongas entre paréntesis.</li>
+              <li>Las <strong>comillas</strong> (<code>"..."</code>) indican que es un texto.</li>
+              <li><code>#</code> empieza un <strong>comentario</strong>: texto que el programa ignora, solo sirve para que tú (o alguien más) entienda el código.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- LECCIÓN 1.3 -->
+      <article class="lesson" id="variables">
+        <header class="lesson-header">
+          <span class="lesson-num">LECCIÓN 1.3</span>
+          <h2 class="lesson-title">Variables y tipos de datos</h2>
+        </header>
+        <div class="lesson-body">
+          <div class="two-col">
+            <div class="prose">
+              <h3>¿Qué es una variable?</h3>
+              <p>Una variable es como una <strong>caja con etiqueta</strong>. Le pones un nombre, guardas algo dentro y la usas cuando la necesites.</p>
+              <p>En Python, crear una variable es así de simple:</p>
+              <div class="code-block" style="margin-top: 12px;">
+                <div class="code-header">
+                  <div class="code-dots"><span></span><span></span><span></span></div>
+                  <span class="code-filename">variables.py</span>
+                </div>
+<pre>nombre = <span class="str">"Carlos"</span>
+edad = <span class="num">17</span>
+estatura = <span class="num">1.72</span>
+es_estudiante = <span class="kw">True</span></pre>
+              </div>
+              <p style="margin-top: 14px;">El signo <code>=</code> no significa "igual" en sentido matemático: significa "<strong>asigna</strong> el valor de la derecha al nombre de la izquierda".</p>
+            </div>
+
+            <div class="diagram-wrap">
+              <svg viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diag-vars-title">
+                <title id="diag-vars-title">Diagrama: variables como cajas con etiqueta</title>
+                <!-- Cajas -->
+                <g font-family="JetBrains Mono, monospace">
+                  <!-- nombre -->
+                  <rect x="20" y="30" width="280" height="50" rx="8" fill="#FBF8F2" stroke="#D9D0BE"/>
+                  <text x="32" y="50" font-size="11" fill="#6B6359">nombre</text>
+                  <text x="32" y="70" font-size="14" fill="#D2451E" font-weight="600">"Carlos"</text>
+                  <text x="290" y="58" font-size="11" fill="#8B4789" text-anchor="end">str</text>
+
+                  <!-- edad -->
+                  <rect x="20" y="95" width="280" height="50" rx="8" fill="#FBF8F2" stroke="#D9D0BE"/>
+                  <text x="32" y="115" font-size="11" fill="#6B6359">edad</text>
+                  <text x="32" y="135" font-size="14" fill="#2E4F8C" font-weight="600">17</text>
+                  <text x="290" y="123" font-size="11" fill="#8B4789" text-anchor="end">int</text>
+
+                  <!-- estatura -->
+                  <rect x="20" y="160" width="280" height="50" rx="8" fill="#FBF8F2" stroke="#D9D0BE"/>
+                  <text x="32" y="180" font-size="11" fill="#6B6359">estatura</text>
+                  <text x="32" y="200" font-size="14" fill="#2E4F8C" font-weight="600">1.72</text>
+                  <text x="290" y="188" font-size="11" fill="#8B4789" text-anchor="end">float</text>
+
+                  <!-- bool -->
+                  <rect x="20" y="225" width="280" height="50" rx="8" fill="#FBF8F2" stroke="#D9D0BE"/>
+                  <text x="32" y="245" font-size="11" fill="#6B6359">es_estudiante</text>
+                  <text x="32" y="265" font-size="14" fill="#2D5A3D" font-weight="600">True</text>
+                  <text x="290" y="253" font-size="11" fill="#8B4789" text-anchor="end">bool</text>
+                </g>
+              </svg>
+              <div class="diagram-caption">Cada variable: nombre · valor · tipo</div>
+            </div>
+          </div>
+
+          <div class="prose">
+            <h3>Los cuatro tipos básicos</h3>
+            <p>Python clasifica automáticamente la información en distintos <strong>tipos de datos</strong>. Los cuatro más importantes:</p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Tipo</th><th>Nombre técnico</th><th>Para qué sirve</th><th>Ejemplo</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Texto</strong></td><td><code>str</code></td><td>Nombres, mensajes, palabras</td><td><code>"Hola"</code></td></tr>
+                <tr><td><strong>Entero</strong></td><td><code>int</code></td><td>Edades, conteos, números enteros</td><td><code>25</code></td></tr>
+                <tr><td><strong>Decimal</strong></td><td><code>float</code></td><td>Precios, promedios, mediciones</td><td><code>3.14</code></td></tr>
+                <tr><td><strong>Booleano</strong></td><td><code>bool</code></td><td>Sí/no, verdadero/falso</td><td><code>True</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout tip">
+            <div class="callout-label">Truco útil</div>
+            <p>Si quieres saber qué tipo es una variable, puedes usar <code>type()</code>:</p>
+            <p style="font-family: 'JetBrains Mono', monospace; font-size: 13px; background: var(--bg-alt); padding: 8px 12px; border-radius: 6px; display: inline-block; margin-top: 6px;">print(type(edad))  →  &lt;class 'int'&gt;</p>
+          </div>
+
+          <div class="prose">
+            <h3>Reglas para nombrar variables</h3>
+            <p>No puedes ponerle cualquier nombre a una variable. Python tiene reglas estrictas:</p>
+          </div>
+
+          <div class="two-col">
+            <div class="callout tip">
+              <div class="callout-label">✓ Sí se puede</div>
+              <p style="font-family: 'JetBrains Mono', monospace; font-size: 13px;">nombre<br>edad_estudiante<br>nota_1<br>_valor<br>PI</p>
+            </div>
+            <div class="callout">
+              <div class="callout-label">✗ No se puede</div>
+              <p style="font-family: 'JetBrains Mono', monospace; font-size: 13px;">1nota (empieza con número)<br>nombre estudiante (espacios)<br>nombre-completo (guion)<br>edád (tildes)<br>class (palabra reservada)</p>
+            </div>
+          </div>
+
+          <div class="callout warn">
+            <div class="callout-label">Sensible a mayúsculas</div>
+            <p>Python distingue entre mayúsculas y minúsculas. <code>Edad</code>, <code>edad</code> y <code>EDAD</code> son <strong>tres variables diferentes</strong>. Por convención, los nombres se escriben en minúsculas con guion bajo: <code>mi_variable</code>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- LECCIÓN 1.4 -->
+      <article class="lesson" id="entrada-salida">
+        <header class="lesson-header">
+          <span class="lesson-num">LECCIÓN 1.4</span>
+          <h2 class="lesson-title">Entrada y salida de datos</h2>
+        </header>
+        <div class="lesson-body">
+          <div class="prose">
+            <h3>Hablar con el usuario</h3>
+            <p>Un programa que solo muestra mensajes es aburrido. Lo interesante es que <strong>interactúe</strong>: que el usuario escriba algo y el programa responda.</p>
+            <p>Para eso usamos:</p>
+            <ul>
+              <li><code>print()</code> — para <strong>mostrar</strong> información al usuario (salida).</li>
+              <li><code>input()</code> — para <strong>recibir</strong> información del usuario (entrada).</li>
+            </ul>
+          </div>
+
+          <div class="diagram-wrap">
+            <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diag-io-title">
+              <title id="diag-io-title">Diagrama: flujo de entrada y salida</title>
+              <g font-family="Inter Tight, sans-serif">
+                <!-- Usuario -->
+                <circle cx="80" cy="110" r="42" fill="#FBF8F2" stroke="#1A1A1A" stroke-width="2"/>
+                <text x="80" y="115" text-anchor="middle" font-size="13" font-weight="600">Usuario</text>
+
+                <!-- Programa -->
+                <rect x="240" y="68" width="180" height="84" rx="10" fill="#1A1A1A"/>
+                <text x="330" y="105" text-anchor="middle" font-size="13" fill="#E8B84A" font-family="JetBrains Mono, monospace">programa.py</text>
+                <text x="330" y="130" text-anchor="middle" font-size="11" fill="#F4EFE6" opacity="0.7" font-family="JetBrains Mono, monospace">procesa datos</text>
+
+                <!-- Pantalla -->
+                <rect x="500" y="68" width="80" height="84" rx="6" fill="#FBF8F2" stroke="#1A1A1A" stroke-width="2"/>
+                <rect x="510" y="78" width="60" height="50" fill="#1C1B19"/>
+                <text x="540" y="100" text-anchor="middle" font-size="9" fill="#7BBF9E" font-family="JetBrains Mono, monospace">$ python</text>
+                <text x="540" y="115" text-anchor="middle" font-size="9" fill="#F4EFE6" font-family="JetBrains Mono, monospace">$ Hola</text>
+                <text x="540" y="145" text-anchor="middle" font-size="10">pantalla</text>
+
+                <!-- Flecha input -->
+                <path d="M 122 90 L 235 90" stroke="#D2451E" stroke-width="2" marker-end="url(#arr-r)"/>
+                <text x="178" y="80" text-anchor="middle" font-size="11" fill="#D2451E" font-weight="600" font-family="JetBrains Mono, monospace">input()</text>
+
+                <!-- Flecha output -->
+                <path d="M 425 130 L 495 130" stroke="#2D5A3D" stroke-width="2" marker-end="url(#arr-r)"/>
+                <text x="460" y="120" text-anchor="middle" font-size="11" fill="#2D5A3D" font-weight="600" font-family="JetBrains Mono, monospace">print()</text>
+
+                <defs>
+                  <marker id="arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" stroke="none"/>
+                  </marker>
+                </defs>
+              </g>
+            </svg>
+            <div class="diagram-caption">Flujo: input() recibe del usuario · print() le devuelve</div>
+          </div>
+
+          <div class="prose">
+            <h3>Pedir datos al usuario</h3>
+            <p>La función <code>input()</code> hace que el programa <strong>se detenga</strong> y espere a que el usuario escriba algo y presione Enter:</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">saludo.py</span>
+            </div>
+<pre>nombre = <span class="builtin">input</span>(<span class="str">"¿Cómo te llamas? "</span>)
+<span class="builtin">print</span>(<span class="str">"Hola,"</span>, nombre, <span class="str">"¡bienvenido!"</span>)</pre>
+          </div>
+
+          <div class="callout warn">
+            <div class="callout-label">¡Atención!</div>
+            <p>La función <code>input()</code> <strong>siempre devuelve texto</strong> (str), aunque el usuario escriba un número. Si quieres hacer cálculos, debes convertirlo primero.</p>
+          </div>
+
+          <div class="prose">
+            <h3>Convertir tipos de datos</h3>
+            <p>Para transformar texto en número (o viceversa), usamos funciones de conversión:</p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Función</th><th>Convierte a</th><th>Ejemplo</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>int(x)</code></td><td>Entero</td><td><code>int("25")</code> → <code>25</code></td></tr>
+                <tr><td><code>float(x)</code></td><td>Decimal</td><td><code>float("3.14")</code> → <code>3.14</code></td></tr>
+                <tr><td><code>str(x)</code></td><td>Texto</td><td><code>str(42)</code> → <code>"42"</code></td></tr>
+                <tr><td><code>bool(x)</code></td><td>Booleano</td><td><code>bool(0)</code> → <code>False</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">edad_en_dias.py</span>
+            </div>
+<pre><span class="comment"># Cuenta los días vividos aproximadamente</span>
+nombre = <span class="builtin">input</span>(<span class="str">"¿Cómo te llamas? "</span>)
+edad = <span class="builtin">int</span>(<span class="builtin">input</span>(<span class="str">"¿Cuántos años tienes? "</span>))
+
+dias = edad * <span class="num">365</span>
+<span class="builtin">print</span>(<span class="str">f"{nombre}, has vivido aproximadamente {dias} días."</span>)</pre>
+          </div>
+
+          <div class="callout tip">
+            <div class="callout-label">f-strings: la forma moderna</div>
+            <p>Las cadenas que empiezan con <code>f"..."</code> permiten <strong>insertar variables</strong> directamente entre llaves <code>{}</code>. Es mucho más legible que concatenar con comas o usar <code>+</code>.</p>
+            <p style="font-family: 'JetBrains Mono', monospace; font-size: 13px; margin-top: 8px;">edad = 17<br>print(f"Tengo {edad} años") → Tengo 17 años</p>
+          </div>
+
+          <div class="prose">
+            <h3>Ejemplo integrador: Calculadora de IMC</h3>
+            <p>Vamos a unir todo lo aprendido. El siguiente programa pide tus datos, hace un cálculo y muestra el resultado:</p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-filename">imc.py</span>
+            </div>
+<pre><span class="comment"># Calculadora de Índice de Masa Corporal</span>
+<span class="builtin">print</span>(<span class="str">"=== Calculadora de IMC ==="</span>)
+
+nombre = <span class="builtin">input</span>(<span class="str">"Tu nombre: "</span>)
+peso = <span class="builtin">float</span>(<span class="builtin">input</span>(<span class="str">"Peso (kg): "</span>))
+estatura = <span class="builtin">float</span>(<span class="builtin">input</span>(<span class="str">"Estatura (m): "</span>))
+
+imc = peso / (estatura ** <span class="num">2</span>)
+
+<span class="builtin">print</span>(<span class="str">f"\n{nombre}, tu IMC es {imc:.2f}"</span>)</pre>
+          </div>
+
+          <div class="callout note">
+            <div class="callout-label">Formato de números</div>
+            <p>El <code>:.2f</code> dentro de un f-string le dice a Python: "muestra este número con <strong>2 decimales</strong>". Es útil para precios, promedios, mediciones.</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="page-nav">
+      <div class="page-nav-empty"></div>
+      <a href="02-operadores-condicionales.html" class="page-nav-next">
+        <span class="page-nav-label">Siguiente →</span>
+        <span class="page-nav-title">Lógica y decisiones</span>
+      </a>
+    </div>
+
+    <div class="footer">
+      <span>Curso Python · Grado 11° · v.2.0</span>
+      <span>🐍 Hecho para estudiantes</span>
+    </div>
+
+  </main>
+</div>
+
+<script src="assets/script.js"></script>
+</body>
+</html>
